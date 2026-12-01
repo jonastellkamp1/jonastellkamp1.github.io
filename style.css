@@ -504,3 +504,7 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
  .show-stage{width:min(62vw,1180px,calc((100svh - 280px)*1.78))}
  .intro{max-width:46em}
 }
+/* Porträts: Bandfoto über die ganze Breite */
+.portraits figure.qw{grid-column:1/-1;aspect-ratio:16/9}
+.portraits figure.qw img{object-position:50% 40%}
+@media (max-width:560px){#portraitList figure.qw{grid-column:auto;width:120vw;aspect-ratio:auto}}

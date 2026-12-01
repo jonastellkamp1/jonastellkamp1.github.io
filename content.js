@@ -93,6 +93,7 @@ window.SITE = {
     { src: "media/portraits/01-portrait.jpg", alt: "Schwarz-Weiß-Porträt einer Frau mit Krone aus Metallspitzen" },
     { src: "media/portraits/02-portrait.jpg", alt: "Porträt einer Frau mit Hörner-Geste vor orange-gelbem Licht" },
     { src: "media/portraits/07-treppenhaus.jpg", alt: "Schwarz-Weiß: Mann im Treppenhaus zeigt in die Kamera" },
+    { src: "media/portraits/15-bandfoto.jpg", alt: "Schwarz-Weiß-Bandfoto: vier Musiker in dunklen Jacken vor grauem Studiohintergrund", form: "qw" },
     { src: "media/portraits/06-facepaint.jpg", alt: "Porträt mit Corpsepaint und hochstehenden Haaren vor rotem Hintergrund", pos: "50% 100%" },
     { src: "media/portraits/03-throatcut.jpg", alt: "Musiker mit Fischerhut, Gesicht im Schatten, mit grafischem Fadenkreuz" },
     { src: "media/portraits/09-spiegel-efeu.jpg", alt: "Frau hinter einem runden Spiegel mit Ausschnitten für Augen und Mund, umgeben von Efeu" },

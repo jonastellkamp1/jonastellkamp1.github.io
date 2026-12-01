@@ -495,3 +495,12 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
  .nav ul li:last-child{padding-right:24px}
  .hero{padding-top:112px}
 }
+/* Desktop: Bildschirm breiter nutzen */
+@media (min-width:1100px){
+ section.band{max-width:2000px;padding-left:max(2.5vw,24px);padding-right:max(2.5vw,24px)}
+ .contact-in{max-width:2000px}
+ .grid{grid-auto-rows:clamp(170px,21vw,460px)}
+ .reels{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .show-stage{width:min(62vw,1180px,calc((100svh - 280px)*1.78))}
+ .intro{max-width:46em}
+}

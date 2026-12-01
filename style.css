@@ -240,3 +240,12 @@ h2.split{line-height:1.06}
 .portraits figure.q2{grid-column:span 4;aspect-ratio:auto;height:100%}
 @media (max-width:820px){.portraits figure.q2{grid-column:1/-1;aspect-ratio:3/2;height:auto}.portraits figure:nth-last-child(2):nth-child(odd){grid-column:2/5}}
 @media (max-width:560px){.portraits figure:nth-last-child(2):nth-child(odd){grid-column:1/-1}}
+
+/* Handy-Fixes: kein Zwangs-Dark-Mode (Samsung Internet), keine Schrift-Aufblähung, Hero nie unter der Navigation */
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero{padding-top:84px}
+@media (max-width:560px){
+ .hero h1{font-size:clamp(48px,15vw,88px)}
+ .hero-social .hero-reels .r{width:calc((100vw - 2*max(4vw,16px) - 24px)/3);max-width:150px}
+ .hero .hs-title{font-size:24px}
+}

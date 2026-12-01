@@ -235,3 +235,8 @@ h2.split{line-height:1.06}
 .portraits figure:last-child:nth-child(3n+1){grid-column:3/5}
 @media (max-width:820px){.portraits figure:last-child:nth-child(3n+1){grid-column:span 3}.portraits figure:last-child:nth-child(odd){grid-column:2/5}}
 @media (max-width:560px){.portraits figure:last-child:nth-child(odd),.portraits figure:last-child:nth-child(3n+1){grid-column:1/-1}}
+
+/* Querformat-Porträt neben einem Hochformat (füllt die Reihe) */
+.portraits figure.q2{grid-column:span 4;aspect-ratio:auto;height:100%}
+@media (max-width:820px){.portraits figure.q2{grid-column:1/-1;aspect-ratio:3/2;height:auto}.portraits figure:nth-last-child(2):nth-child(odd){grid-column:2/5}}
+@media (max-width:560px){.portraits figure:nth-last-child(2):nth-child(odd){grid-column:1/-1}}

@@ -11,8 +11,8 @@
   el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Galerie-Rundgang");
   el.innerHTML = `
     <div class="tour-view"><div class="tour-scene" id="tourScene">${ev.map((e, i) => `
-      <div class="tp" data-i="${i}"><div class="tp-spot"></div>
-        <figure class="tf"><div class="tf-frame"><img data-src="${esc(e.src)}" alt="${esc(e.alt || "")}" draggable="false"></div>
+      <div class="tp" data-i="${i}"><div class="tp-beam"></div><div class="tp-lamp"><i></i></div>
+        <figure class="tf ${e.form === "t" ? "p" : "l"}"><div class="tf-frame"><img class="tf-photo" data-src="${esc(e.src)}" alt="${esc(e.alt || "")}" draggable="false"><img class="tf-gilt" src="media/tour/frame-${e.form === "t" ? "p" : "l"}.webp" alt="" draggable="false"></div>
         <figcaption class="tf-label"><b>Nr. ${String(i + 1).padStart(2, "0")}</b><span>${esc(e.alt || "")}</span></figcaption></figure>
       </div>`).join("")}</div></div>
     <div class="tour-top"><span>Galerie-Rundgang</span><button type="button" class="tour-x" aria-label="Rundgang schließen">Schließen ✕</button></div>
@@ -38,9 +38,9 @@
       const d = i - pos, vis = Math.abs(d) < WIN;
       p.style.display = vis ? "" : "none";
       if (!vis) return;
-      if (Math.abs(d) < WIN + 2) { const im = p.querySelector("img"); if (!im.src) im.src = im.dataset.src; }
+      if (Math.abs(d) < WIN + 2) { const im = p.querySelector(".tf-photo"); if (!im.src) im.src = im.dataset.src; }
       p.style.transform = `rotateY(${-d * A}rad) translateZ(${-R}px)`;
-      p.style.setProperty("--dim", Math.min(0.75, Math.abs(d) * 0.16).toFixed(3));
+      p.style.setProperty("--dim", Math.min(0.5, Math.abs(d) * 0.085).toFixed(3));
     });
     const ci = Math.round(pos);
     if (ci !== lastI) { lastI = ci; now.textContent = ev[ci].alt || ""; count.textContent = `${String(ci + 1).padStart(2, "0")} / ${String(ev.length).padStart(2, "0")}`; }

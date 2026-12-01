@@ -392,3 +392,40 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
  .tour-hint{display:none}
  .tour-open{margin-top:-8px}
 }
+
+/* --- Rundgang v2: echte Textur-Wand, gerenderter Barockrahmen, Strahler --- */
+.tour{background:linear-gradient(180deg,#050506 0%,#0b0b0c 34%,#0d0d0e 60%,#151516 100%)}
+.tp{background:
+  radial-gradient(ellipse 44% 36% at 50% 36%,rgba(255,231,192,.62) 0%,rgba(255,222,176,.26) 42%,rgba(255,215,165,.07) 66%,transparent 80%),
+  linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.1) 22%,transparent 50%,rgba(0,0,0,.28) 80%),
+  url("media/tour/wall.jpg") 0 0/384px 384px repeat;
+ background-blend-mode:screen,multiply,normal}
+.tp::before{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;pointer-events:none;
+ background:radial-gradient(ellipse 34% 70% at 50% 0%,rgba(255,226,182,.13),transparent 70%),
+  linear-gradient(180deg,#3b3b3d 0,#4a4a4c 2px,#232325 7px,#18181a 14px,#0f0f10 15px,#121213 40%,#0a0a0b 100%)}
+.tp-spot{display:none}
+.tp-lamp{position:absolute;top:0;left:50%;width:3px;height:64px;margin-left:-1px;background:linear-gradient(90deg,#050505,#2d2d2d,#050505);z-index:2}
+.tp-lamp::before{content:"";position:absolute;top:0;left:-46px;width:95px;height:10px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#1c1c1d,#0a0a0a)}
+.tp-lamp i{position:absolute;top:56px;left:-16px;width:34px;height:46px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#060606 0%,#2e2e30 32%,#4a4a4c 42%,#1a1a1b 66%,#050505 100%);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.tp-lamp i::before{content:"";position:absolute;left:4px;right:4px;bottom:-5px;height:10px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff6e2 0%,#ffd89a 35%,#8a6a3a 70%,#2a2016 100%);box-shadow:0 0 18px 6px rgba(255,214,150,.45),0 6px 40px 12px rgba(255,214,150,.18)}
+.tp-beam{position:absolute;top:96px;left:50%;width:560px;height:520px;margin-left:-280px;pointer-events:none;opacity:.55;
+ background:linear-gradient(180deg,rgba(255,232,196,.16) 0%,rgba(255,232,196,.05) 55%,transparent 85%);
+ clip-path:polygon(47% 0,53% 0,96% 100%,4% 100%);filter:blur(6px);mix-blend-mode:screen}
+.tf{top:43%}
+.tf-frame{position:relative;padding:0;border-radius:0;background:none;box-shadow:none;cursor:zoom-in;filter:drop-shadow(0 30px 26px rgba(0,0,0,.62)) drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.tf-frame::before,.tf-frame::after{display:none}
+.tf.p .tf-frame{height:500px;aspect-ratio:856/1000;--l:20.62%;--t:17.43%;--w:59.35%;--h:64.79%}
+.tf.l .tf-frame{width:570px;aspect-ratio:1102/800;--l:17.78%;--t:20.63%;--w:64.79%;--h:59.35%}
+.tf-frame img.tf-photo{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);max-width:none;object-fit:cover;box-shadow:none;background:#0c0c0c}
+.tf-frame img.tf-gilt{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;box-shadow:none;background:none;pointer-events:none}
+.tf-shade{display:none}
+.tf-label{margin-top:26px;background:#f2efe8;color:#2a2622}
+.tf-label b{color:#7a6a4e}
+.tour-top{color:#cfc8b8}
+.tp{background:
+  radial-gradient(ellipse 40% 34% at 50% 37%,rgba(255,232,196,.95) 0%,rgba(255,224,180,.48) 38%,rgba(255,215,165,.14) 62%,transparent 80%),
+  radial-gradient(ellipse 14% 10% at 50% 9%,rgba(255,236,205,.55),transparent 80%),
+  linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.18) 22%,rgba(0,0,0,.08) 50%,rgba(0,0,0,.4) 82%),
+  url("media/tour/wall.jpg") 0 0/384px 384px repeat;
+ background-blend-mode:screen,screen,multiply,normal}
+.tp-beam{opacity:.9}

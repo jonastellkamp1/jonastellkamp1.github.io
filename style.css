@@ -429,3 +429,15 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
   url("media/tour/wall.jpg") 0 0/384px 384px repeat;
  background-blend-mode:screen,screen,multiply,normal}
 .tp-beam{opacity:.9}
+.tf.p .tf-frame,.tf.l .tf-frame{height:auto;width:auto;aspect-ratio:auto}
+.tf-frame{aspect-ratio:auto}
+/* Instagram */
+.ig-ic{width:18px;height:18px;display:block}
+.nav-ig{display:grid;place-items:center;opacity:1!important}
+.nav-ig:hover{color:var(--acc)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.cta-row .cta{margin-top:0}
+.cta-ig{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid rgba(255,255,255,.35);border-radius:8px;color:var(--ink);text-decoration:none;font:600 15px "Space Grotesk",sans-serif;background:rgba(8,8,10,.35);backdrop-filter:blur(6px);transition:border-color .2s,color .2s}
+.cta-ig:hover{border-color:var(--acc);color:var(--acc)}
+.cta-ig .ig-ic{width:20px;height:20px}
+@media (max-width:560px){.cta-ig span{font-size:14px}}

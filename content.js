@@ -29,7 +29,18 @@ window.SITE = {
     { src: "media/events/23-dornenkrone.jpg", alt: "Schwarz-Weiß: maskierter Sänger mit Dornenkrone und ausgebreiteten Armen" },
     { src: "media/events/24-summer-breeze-pyro.jpg", alt: "Flammenstrahlen auf der Hauptbühne beim Summer Breeze" },
     { src: "media/events/25-moshpit.jpg", alt: "Schwarz-Weiß: Mann mit Bandana mitten im Publikum" },
-    { src: "media/events/26-band-am-boden.jpg", alt: "Band liegt nach dem Konzert auf der Bühne, dahinter die volle Halle" }
+    { src: "media/events/26-band-am-boden.jpg", alt: "Band liegt nach dem Konzert auf der Bühne, dahinter die volle Halle" },
+    { src: "media/events/27-halle-totale.jpg", alt: "Totale einer Konzerthalle mit Holzdecke, Pyrotechnik auf der Bühne und vollem Saal", form: "b" },
+    { src: "media/events/28-halle-balkon.jpg", alt: "Blick vom Balkon auf die volle Halle mit Lichtstrahlen", form: "t" },
+    { src: "media/events/29-fan-zunge.jpg", alt: "Fan streckt am Gitter die Zunge raus und zeigt die Pommesgabel", form: "t" },
+    { src: "media/events/30-erste-reihe.jpg", alt: "Schwarz-Weiß: schreiende Fans in der ersten Reihe am Gitter", form: "t" },
+    { src: "media/events/31-roter-saenger.jpg", alt: "Sänger in rotem Licht mit Bewegungsunschärfe", form: "t" },
+    { src: "media/events/32-co2-kanone.jpg", alt: "Maskierter Musiker schießt mit einer CO2-Kanone über das Publikum" },
+    { src: "media/events/33-strudel.jpg", alt: "Schwarz-Weiß: Publikum von oben als Strudel mit Bewegungsunschärfe" },
+    { src: "media/events/34-crowdsurferin-kuss.jpg", alt: "Schwarz-Weiß: Crowdsurferin mit Kussmund wird vom Security aufgefangen" },
+    { src: "media/events/35-maske-gruen.jpg", alt: "Maskierter Musiker im Kapuzenpulli in grünem Licht", form: "t" },
+    { src: "media/events/36-saenger-im-publikum.jpg", alt: "Schwarz-Weiß: Sänger lehnt sich zu den Fans in der ersten Reihe", form: "w" },
+    { src: "media/events/37-saenger-crowdsurfing.jpg", alt: "Schwarz-Weiß: Sänger surft über das Publikum und reckt das Mikro hoch", form: "w" }
   ],
 
   // Porträts & Shootings: { src, alt, form }  Hochformat 4:5, form "q" für Querformat

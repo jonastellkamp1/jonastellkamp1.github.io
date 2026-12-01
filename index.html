@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonas Tellkamp – Foto, Video & Content</title>
+<meta name="description" content="Konzert-, Festival- und Eventfotografie, Reels und Social-Media-Content. Jonas Tellkamp, Foto- und Videograf aus Leipzig.">
+<meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
+<meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><b>JT</b>Jonas Tellkamp</a>
+  <ul>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#reels">Reels</a></li>
+    <li class="hide-m"><a href="#about">Über mich</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-media stage" id="heroMedia"></div>
+  <div class="hero-in">
+    <div>
+      <h1>Live.<br>Laut.<br>Hochkant.</h1>
+      <p>Foto, Video und Content für Konzerte, Festivals und große Hallen. <b>Einfach, einfach. Punkt.</b></p>
+      <a class="cta" href="#kontakt">Kontakt aufnehmen</a>
+    </div>
+    <div class="hero-reels" id="heroReels"></div>
+  </div>
+</section>
+
+<section class="band" id="events">
+  <p class="kicker rv">Events &amp; Live</p>
+  <h2 class="rv">Aus dem Graben.<br>Von der Bühne. Dahinter.</h2>
+  <p class="intro rv">Konzerte, Festivals und Shows – die großen Momente vor der Bühne und die, die das Publikum nie sieht.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band" id="reels">
+  <p class="kicker rv">Reels &amp; Video</p>
+  <h2 class="rv">Hochkant gedacht.</h2>
+  <p class="intro rv">Kurze Clips für Instagram, TikTok und YouTube Shorts – schnell geschnitten, noch am selben Abend online.</p>
+  <div class="reels" id="reelList"></div>
+  <div class="links" id="links"></div>
+</section>
+
+<section class="band" id="about">
+  <div class="about">
+    <div>
+      <p class="kicker rv">Über mich</p>
+      <h2 class="rv">Ich bin Jonas.</h2>
+      <p class="rv">Foto- und Videograf aus Leipzig. 13 Jahre war ich beim Mitteldeutschen Rundfunk – zuletzt als Assistant Producer und 1. Aufnahmeleiter bei Shows und Live-Sendungen. Ich weiß, wie ein Abend mit tausenden Menschen hinter den Kulissen funktioniert.</p>
+      <p class="rv">Heute bin ich da, wo es laut wird: auf Konzerten und Festivals, im Fotograben, auf der Bühne und dahinter. Ich fotografiere, filme und schneide – vom schnellen Reel bis zum Aftermovie.</p>
+    </div>
+    <div class="rv">
+      <ul class="credits">
+        <li><b>Summer Breeze Open Air 2025</b><span>Camera Operator · Official Aftermovie</span></li>
+        <li><b>splash! Festival 2023</b><span>Head of Production · Aftermovie</span></li>
+        <li><b>Full Force Festival 2023</b><span>Videoteam</span></li>
+        <li><b>MDR 2012–2025</b><span>Assistant Producer · 1. Aufnahmeleiter</span></li>
+      </ul>
+      <p class="quals">Zertifizierter Content Marketing Manager · Kaufmann für audiovisuelle Medien · Green Consultant</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt" style="max-width:none">
+  <div style="max-width:1400px;margin:0 auto">
+    <p class="kicker rv">Kontakt</p>
+    <h2 class="rv">Lass uns was<br><span>Lautes</span> machen.</h2>
+    <div class="ways rv">
+      <div><small>E-Mail</small><a href="mailto:jonas_tellkamp@yahoo.de">jonas_tellkamp@yahoo.de</a></div>
+      <div><small>Telefon</small><a href="tel:+491786841089">+49 178 / 684 10 89</a></div>
+      <div><small>Einsatzgebiet</small>Leipzig &amp; Mitteldeutschland</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="yr">2026</span> Jonas Tellkamp · Einfach, einfach. Punkt.</span>
+  <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Bildansicht">
+  <button class="x" aria-label="Schließen">×</button>
+  <button class="p" aria-label="Vorheriges Bild">‹</button>
+  <img alt="">
+  <button class="n" aria-label="Nächstes Bild">›</button>
+</div>
+
+<script src="content.js"></script>
+<script>
+{
+  const S = window.SITE || {};
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lights = [["#e8322b","#2140ff",35],["#ffd23d","#e8322b",60],["#3dd2ff","#ff3d9a",30],["#ee7d43","#7a4dff",45],["#ff3d9a","#3d6bff",70],["#ffd23d","#2bd18a",25]];
+  const ph = i => { const [a,b,x] = lights[i % lights.length]; return `style="--c1:${a};--c2:${b};--x:${x}%"`; };
+
+  // Hero
+  const hm = document.getElementById("heroMedia");
+  if (S.hero) { hm.classList.remove("stage"); hm.innerHTML = /\.mp4$/i.test(S.hero) ? `<video src="${esc(S.hero)}" autoplay muted loop playsinline></video>` : `<img src="${esc(S.hero)}" alt="">`; }
+  const hr = S.heroReels && S.heroReels.length ? S.heroReels : [null,null,null];
+  document.getElementById("heroReels").innerHTML = hr.slice(0,3).map((src,i) => src ? `<div class="r"><video src="${esc(src)}" autoplay muted loop playsinline></video></div>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
+
+  // Events
+  const ev = S.events && S.events.length ? S.events : Array.from({length:7}, (_,i) => ({ph:true, form:["w","t","","","","w",""][i]}));
+  document.getElementById("grid").innerHTML = ev.map((e,i) => `<figure class="rv ${esc(e.form||"")}${e.ph ? " stage" : ""}" data-i="${i}" ${e.ph ? ph(i) : ""}>${e.ph ? "" : `<img src="${esc(e.src)}" alt="${esc(e.alt||"")}" loading="lazy">`}</figure>`).join("");
+
+  // Reels
+  const rl = S.reels && S.reels.length ? S.reels : Array.from({length:4}, () => ({ph:true}));
+  document.getElementById("reelList").innerHTML = rl.map((r,i) => r.ph ? `<div class="reel rv stage" ${ph(i+2)}></div>` : `<div class="reel rv"><video src="${esc(r.src)}" ${r.poster ? `poster="${esc(r.poster)}"` : ""} muted loop playsinline preload="metadata"></video>${r.title ? `<span>${esc(r.title)}</span>` : ""}</div>`).join("");
+  document.getElementById("links").innerHTML = (S.links||[]).filter(l => l.url).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+
+  // Reels nur abspielen, wenn sichtbar
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause()), {threshold:.4});
+  document.querySelectorAll(".reel video").forEach(v => vio.observe(v));
+
+  // Einblenden
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll(".rv").forEach(el => rio.observe(el));
+
+  // Navigation
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // Lightbox
+  const real = (S.events||[]).filter(e => e.src);
+  const lb = document.getElementById("lb"), lbi = lb.querySelector("img");
+  let cur = 0;
+  const show = i => { cur = (i + real.length) % real.length; lbi.src = real[cur].src; lbi.alt = real[cur].alt || ""; lb.classList.add("on"); };
+  document.getElementById("grid").addEventListener("click", e => { const f = e.target.closest("figure"); if (f && real.length && !f.classList.contains("stage")) show(+f.dataset.i); });
+  lb.querySelector(".x").onclick = () => lb.classList.remove("on");
+  lb.querySelector(".p").onclick = () => show(cur - 1);
+  lb.querySelector(".n").onclick = () => show(cur + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("on"); });
+  addEventListener("keydown", e => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") lb.classList.remove("on"); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

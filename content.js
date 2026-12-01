@@ -5,7 +5,9 @@ window.SITE = {
   heroReels: ["media/reels/02-annisokay.mp4", "media/reels/01-bts.mp4"],       // z. B. ["media/reels/01.mp4", "media/reels/02.mp4", "media/reels/03.mp4"]
 
   // Events & Live: { src, alt, form }  form: "" normal, "w" breit, "t" hoch
-  events: [],
+  events: [
+    { src: "media/events/01-portrait.jpg", alt: "Schwarz-Weiß-Porträt einer Frau mit Krone aus Metallspitzen", form: "t" }
+  ],
 
   // Reels: { src, poster, title }
   reels: [

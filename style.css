@@ -512,3 +512,8 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
 .grid figure.bt{grid-column:span 8;grid-row:span 4}
 @media (max-width:820px){.grid figure.bt{grid-column:span 6;grid-row:span 3}}
 @media (max-width:560px){#grid figure.bt{grid-column:auto;grid-row:span 2}}
+/* Porträts: zentrierte Zweierreihe */
+#portraitList figure.c1{grid-column:2/4}
+#portraitList figure.c2{grid-column:4/6}
+@media (max-width:820px){#portraitList figure.c1,#portraitList figure.c2{grid-column:span 3}}
+@media (max-width:560px){#portraitList figure.c1,#portraitList figure.c2{grid-column:auto}}

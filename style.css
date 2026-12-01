@@ -441,3 +441,13 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
 .cta-ig:hover{border-color:var(--acc);color:var(--acc)}
 .cta-ig .ig-ic{width:20px;height:20px}
 @media (max-width:560px){.cta-ig span{font-size:14px}}
+/* Handy: Reels als Wisch-Streifen, 2 ganz + Anschnitt vom dritten */
+@media (max-width:560px){
+ #reelList{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:41vw;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 max(4vw,16px);margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px);scrollbar-width:none;overscroll-behavior-x:contain}
+ #reelList::-webkit-scrollbar{display:none}
+ #reelList .reel{scroll-snap-align:start}
+}
+@media (max-width:560px){
+ #reelList .reel span{left:10px;right:10px;bottom:46px;font-size:12px;line-height:1.25}
+ #reelList .reel .snd{left:10px;right:auto;bottom:10px;padding:5px 10px;font-size:11px}
+}

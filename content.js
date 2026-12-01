@@ -4,14 +4,33 @@ window.SITE = {
   hero: "media/hero.jpg",            // z. B. "media/hero.jpg" – Querformat, stärkstes Konzertfoto
   heroReels: ["media/reels/02-annisokay.mp4", "media/reels/01-bts.mp4"],       // z. B. ["media/reels/01.mp4", "media/reels/02.mp4", "media/reels/03.mp4"]
 
-  // Events & Live: { src, alt, form }  form: "" normal, "w" breit, "t" hoch
-  events: [],
+  // Events & Live: { src, alt, form }  form: "" normal, "b" groß, "w" breit, "t" hoch
+  events: [
+    { src: "media/events/01-summer-breeze.jpg", alt: "Feuerwerk über der Hauptbühne beim Summer Breeze", form: "b" },
+    { src: "media/events/02-flammen-silhouette.jpg", alt: "Maskierter Sänger in Uniform als Silhouette vor einer Flammenwand", form: "t" },
+    { src: "media/events/03-rock-am-ring-himmel.jpg", alt: "Musiker auf der Bühne vor Gewitterhimmel und Publikum bei Rock am Ring" },
+    { src: "media/events/04-konfetti-halle.jpg", alt: "Konfettiregen über dem Publikum in einer Konzerthalle" },
+    { src: "media/events/05-flammenwerfer.jpg", alt: "Performer mit Totenkopfmaske und Flammenwerfer im roten Nebel" },
+    { src: "media/events/06-sprung.jpg", alt: "Schwarz-Weiß: Sänger springt mit Mikrofonkabel von der Bühne", form: "t" },
+    { src: "media/events/07-crowdsurfer-mandora.jpg", alt: "Crowdsurfer vor Pyrotechnik an der Mandora Stage bei Rock am Ring", form: "b" },
+    { src: "media/events/08-lichtermeer.jpg", alt: "Schwarz-Weiß: Sänger von hinten vor einem Meer aus Handylichtern", form: "w" },
+    { src: "media/events/09-flammen-buehne.jpg", alt: "Band in Pose auf dem Bühnensteg vor Flammensäulen" },
+    { src: "media/events/10-kreuz.jpg", alt: "Maskierter Sänger hält ein Kreuz in rot-blauem Licht", form: "t" },
+    { src: "media/events/11-drums-kopfueber.jpg", alt: "Sänger kopfüber vor dem Schlagzeug, Drummer im Hintergrund", form: "t" },
+    { src: "media/events/12-luftschlangen.jpg", alt: "Luftschlangen regnen auf das Publikum beim Impericon Festival" },
+    { src: "media/events/13-zeltbuehne.jpg", alt: "Rot beleuchtete Zeltbühne mit vollem Publikum beim Summer Breeze" },
+    { src: "media/events/14-konfetti-crowdsurferin.jpg", alt: "Crowdsurferin im Konfettiregen beim Impericon Festival" },
+    { src: "media/events/15-utopia-pyro.jpg", alt: "Pyrotechnik, Luftschlangen und Rauch an der Utopia Stage bei Rock am Ring" },
+    { src: "media/events/16-pyro-halle.jpg", alt: "Flammensäulen auf der Bühne, Crowdsurferin im Vordergrund" }
+  ],
 
-  // Porträts & Shootings: { src, alt }  (Hochformat 4:5 wirkt am besten)
+  // Porträts & Shootings: { src, alt, form }  Hochformat 4:5, form "q" für Querformat
   portraits: [
     { src: "media/portraits/01-portrait.jpg", alt: "Schwarz-Weiß-Porträt einer Frau mit Krone aus Metallspitzen" },
     { src: "media/portraits/02-portrait.jpg", alt: "Porträt einer Frau mit Hörner-Geste vor orange-gelbem Licht" },
-    { src: "media/portraits/03-throatcut.jpg", alt: "Musiker mit Fischerhut, Gesicht im Schatten, mit grafischem Fadenkreuz" }
+    { src: "media/portraits/03-throatcut.jpg", alt: "Musiker mit Fischerhut, Gesicht im Schatten, mit grafischem Fadenkreuz" },
+    { src: "media/portraits/04-blau.jpg", alt: "Porträt einer Frau in blauem Licht mit Hand im Gesicht und Metallschmuck", form: "q" },
+    { src: "media/portraits/05-haare.jpg", alt: "Schwarz-Weiß-Porträt, Gesicht hinter Haarsträhnen", form: "q" }
   ],
 
   // Reels: { src, poster, title }

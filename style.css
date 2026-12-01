@@ -51,6 +51,7 @@ h2{font:400 clamp(40px,6vw,76px)/.95 Anton,Impact,sans-serif;text-transform:uppe
 .grid figure{margin:0;grid-column:span 4;overflow:hidden;border-radius:6px;cursor:zoom-in;background:var(--bg2)}
 .grid figure.w{grid-column:span 8}
 .grid figure.t{grid-row:span 2}
+.grid figure.b{grid-column:span 8;grid-row:span 2}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .grid figure:hover img{transform:scale(1.04)}
 
@@ -177,3 +178,12 @@ h2 .outline{-webkit-text-stroke-width:1.5px}
  h2.split .line>span{transform:none;transition:none}
  .scroll-hint span{animation:none}
 }
+
+/* Porträts: 6er-Raster, Hochformat 2 Spalten, Querformat 3 Spalten */
+.portraits{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:72px}
+.portraits figure{grid-column:span 2}
+.portraits figure.q{grid-column:span 3;aspect-ratio:10/7}
+@media (max-width:820px){.portraits{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}.portraits figure{grid-column:span 3}.portraits figure.q{grid-column:span 6}}
+@media (max-width:560px){.portraits figure{grid-column:span 6}.grid figure.t{aspect-ratio:4/5}}
+@media (max-width:820px){.grid figure.b{grid-column:span 12}}
+@media (max-width:560px){.grid figure.b{grid-column:span 12;grid-row:auto;aspect-ratio:3/2}}

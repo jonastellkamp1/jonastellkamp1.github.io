@@ -508,3 +508,7 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
 .portraits figure.qw{grid-column:1/-1;aspect-ratio:16/9}
 .portraits figure.qw img{object-position:50% 40%}
 @media (max-width:560px){#portraitList figure.qw{grid-column:auto;width:120vw;aspect-ratio:auto}}
+/* Großes Hochformat in der Galerie */
+.grid figure.bt{grid-column:span 8;grid-row:span 4}
+@media (max-width:820px){.grid figure.bt{grid-column:span 6;grid-row:span 3}}
+@media (max-width:560px){#grid figure.bt{grid-column:auto;grid-row:span 2}}

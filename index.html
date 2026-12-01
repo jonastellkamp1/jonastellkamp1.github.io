@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonas Tellkamp – Foto, Video & Content</title>
-<meta name="description" content="Konzert-, Festival- und Eventfotografie, Reels und Social-Media-Content. Jonas Tellkamp, Foto- und Videograf aus Leipzig.">
+<meta name="description" content="Konzert-, Festival- und Eventfotografie, Reels, Porträts und Social-Media-Content. Jonas Tellkamp, Foto- und Videograf aus Leipzig.">
 <meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
 <meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
-<link rel="stylesheet" href="style.css?v=4">
+<meta property="og:image" content="media/hero.jpg">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -15,8 +16,9 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top"><b>JT</b>Jonas Tellkamp</a>
   <ul>
-    <li><a href="#events">Events</a></li>
+    <li><a href="#events">Live</a></li>
     <li><a href="#reels">Reels</a></li>
+    <li class="hide-m"><a href="#portraits">Porträts</a></li>
     <li class="hide-m"><a href="#about">Über mich</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
   </ul>
@@ -24,36 +26,46 @@
 
 <section class="hero" id="top">
   <div class="hero-media stage" id="heroMedia"></div>
-  <div class="hero-in">
+  <div class="hero-in" id="heroIn">
     <div>
-      <h1>Live.<br>Laut.<br>Hochkant.</h1>
+      <h1 class="hero-title"><span>Live.</span><span class="outline">Laut.</span><span>Hochkant.</span></h1>
       <p>Foto, Video und Content für Konzerte, Festivals und große Hallen. <b>Einfach, einfach. Punkt.</b></p>
       <a class="cta" href="#kontakt">Kontakt aufnehmen</a>
     </div>
     <div class="hero-reels" id="heroReels"></div>
   </div>
+  <a class="scroll-hint" href="#events" aria-label="Nach unten scrollen"><span></span></a>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section class="band" id="events">
   <p class="kicker rv">Events &amp; Live</p>
-  <h2 class="rv">Aus dem Graben.<br>Von der Bühne. Dahinter.</h2>
+  <h2 class="split">Aus dem Graben.<br>Von der Bühne. Dahinter.</h2>
   <p class="intro rv">Konzerte, Festivals und Shows – die großen Momente vor der Bühne und die, die das Publikum nie sieht.</p>
   <div class="grid" id="grid"></div>
 </section>
 
 <section class="band" id="reels">
   <p class="kicker rv">Reels &amp; Video</p>
-  <h2 class="rv">Hochkant gedacht.</h2>
-  <p class="intro rv">Kurze Clips für Instagram, TikTok und YouTube Shorts – schnell geschnitten, noch am selben Abend online.</p>
+  <h2 class="split">Hochkant gedacht.</h2>
+  <p class="intro rv">Kurze Clips für Instagram, TikTok und YouTube Shorts – schnell geschnitten, noch am selben Abend online. Tippen für Ton.</p>
   <div class="reels" id="reelList"></div>
   <div class="links" id="links"></div>
+</section>
+
+<section class="band" id="portraits">
+  <p class="kicker rv">Porträts &amp; Shootings</p>
+  <h2 class="split">Gesichter<br><span class="outline">hinter dem Lärm.</span></h2>
+  <p class="intro rv">Bandfotos, Künstlerporträts und Shootings mit Konzept – inszeniert, dunkel, mit Charakter.</p>
+  <div class="portraits" id="portraitList"></div>
 </section>
 
 <section class="band" id="about">
   <div class="about">
     <div>
       <p class="kicker rv">Über mich</p>
-      <h2 class="rv">Ich bin Jonas.</h2>
+      <h2 class="split">Ich bin Jonas.</h2>
       <p class="rv">Foto- und Videograf aus Leipzig. 13 Jahre war ich beim Mitteldeutschen Rundfunk – zuletzt als Assistant Producer und 1. Aufnahmeleiter bei Shows und Live-Sendungen. Ich weiß, wie ein Abend mit tausenden Menschen hinter den Kulissen funktioniert.</p>
       <p class="rv">Heute bin ich da, wo es laut wird: auf Konzerten und Festivals, im Fotograben, auf der Bühne und dahinter. Ich fotografiere, filme und schneide – vom schnellen Reel bis zum Aftermovie.</p>
     </div>
@@ -72,7 +84,7 @@
 <section class="band contact" id="kontakt" style="max-width:none">
   <div style="max-width:1400px;margin:0 auto">
     <p class="kicker rv">Kontakt</p>
-    <h2 class="rv">Lass uns was<br><span>Lautes</span> machen.</h2>
+    <h2 class="split">Lass uns was<br><span class="acc">Lautes</span> machen.</h2>
     <div class="ways rv">
       <div><small>E-Mail</small><a href="mailto:jonas_tellkamp@yahoo.de">jonas_tellkamp@yahoo.de</a></div>
       <div><small>Telefon</small><a href="tel:+491786841089">+49 178 / 684 10 89</a></div>
@@ -93,10 +105,11 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=4"></script>
+<script src="content.js?v=5"></script>
 <script>
 {
   const S = window.SITE || {};
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const lights = [["#e8322b","#2140ff",35],["#ffd23d","#e8322b",60],["#3dd2ff","#ff3d9a",30],["#ee7d43","#7a4dff",45],["#ff3d9a","#3d6bff",70],["#ffd23d","#2bd18a",25]];
   const ph = i => { const [a,b,x] = lights[i % lights.length]; return `style="--c1:${a};--c2:${b};--x:${x}%"`; };
@@ -105,18 +118,33 @@
   const hm = document.getElementById("heroMedia");
   if (S.hero) { hm.classList.remove("stage"); hm.innerHTML = /\.mp4$/i.test(S.hero) ? `<video src="${esc(S.hero)}" autoplay muted loop playsinline></video>` : `<img src="${esc(S.hero)}" alt="">`; }
   const hr = (S.heroReels && S.heroReels.length) ? S.heroReels.slice(0, 3) : (S.hero ? [] : [null, null, null]);
-  document.getElementById("heroReels").innerHTML = hr.slice(0,3).map((src,i) => src ? `<div class="r"><video src="${esc(src)}" autoplay muted loop playsinline></video></div>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
+  document.getElementById("heroReels").innerHTML = hr.map((src,i) => src ? `<a class="r" href="#reels"><video src="${esc(src)}" autoplay muted loop playsinline></video></a>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
 
-  // Events
+  // Laufband
+  const words = ["Konzerte","Festivals","Reels","Backstage","Porträts","Aftermovies","Shows","Content"];
+  const run = words.map((w,i) => `<span class="${i % 2 ? "o" : ""}">${w}</span><i>✦</i>`).join("");
+  document.getElementById("track").innerHTML = run + run + run;
+
+  // Events & Live
   const forms = ["w","t","","","","w",""];
   const ev = [...(S.events || [])];
   while (ev.length < 7) ev.push({ph:true, form: forms[ev.length]});
-  document.getElementById("grid").innerHTML = ev.map((e,i) => `<figure class="rv ${esc(e.form||"")}${e.ph ? " stage" : ""}" data-i="${i}" ${e.ph ? ph(i) : ""}>${e.ph ? "" : `<img src="${esc(e.src)}" alt="${esc(e.alt||"")}" loading="lazy">`}</figure>`).join("");
+  document.getElementById("grid").innerHTML = ev.map((e,i) => `<figure class="rv ${esc(e.form||"")}${e.ph ? " stage" : " zoom"}" ${e.ph ? ph(i) : ""}>${e.ph ? "" : `<img src="${esc(e.src)}" alt="${esc(e.alt||"")}" loading="lazy">`}</figure>`).join("");
 
   // Reels
   const rl = S.reels && S.reels.length ? S.reels : Array.from({length:4}, () => ({ph:true}));
   document.getElementById("reelList").innerHTML = rl.map((r,i) => r.ph ? `<div class="reel rv stage" ${ph(i+2)}></div>` : `<div class="reel rv"><video src="${esc(r.src)}" ${r.poster ? `poster="${esc(r.poster)}"` : ""} muted loop playsinline preload="metadata"></video>${r.title ? `<span>${esc(r.title)}</span>` : ""}<button class="snd" type="button" aria-label="Ton an">Ton an</button></div>`).join("");
   document.getElementById("links").innerHTML = (S.links||[]).filter(l => l.url).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+
+  // Porträts
+  const pt = [...(S.portraits || [])];
+  while (pt.length < 3) pt.push({ph:true});
+  document.getElementById("portraitList").innerHTML = pt.map((p,i) => `<figure class="rv${p.ph ? " stage" : " zoom"}" ${p.ph ? ph(i+3) : ""}>${p.ph ? "" : `<img src="${esc(p.src)}" alt="${esc(p.alt||"")}" loading="lazy">`}</figure>`).join("");
+
+  // Überschriften zeilenweise einfahren
+  document.querySelectorAll("h2.split").forEach(h => {
+    h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l,i) => `<span class="line"><span style="transition-delay:${i*0.12}s">${l}</span></span>`).join("");
+  });
 
   // Reels nur abspielen, wenn sichtbar
   const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause()), {threshold:.4});
@@ -133,19 +161,38 @@
 
   // Einblenden
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), {threshold:.12});
-  document.querySelectorAll(".rv").forEach(el => rio.observe(el));
+  document.querySelectorAll(".rv, h2.split").forEach(el => rio.observe(el));
 
-  // Navigation
-  const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  // Scroll-Effekte: Navigation, Hero-Parallaxe, Laufband
+  const nav = document.getElementById("nav"), heroIn = document.getElementById("heroIn"), track = document.getElementById("track");
+  let mx = 0, last = scrollY, vel = 0;
+  const onScroll = () => { nav.classList.toggle("solid", scrollY > 40); };
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  const tick = () => {
+    const y = scrollY, h = innerHeight;
+    vel = vel * 0.9 + (y - last) * 0.1; last = y;
+    if (!reduce) {
+      if (y < h * 1.2) {
+        const t = Math.min(y / h, 1);
+        heroIn.style.transform = `translateY(${t * -80}px)`;
+        heroIn.style.opacity = 1 - t * 1.1;
+        hm.style.transform = `scale(${1 + t * 0.12}) translateY(${t * 40}px)`;
+      }
+      mx -= 0.6 + Math.abs(vel) * 0.25;
+      const w = track.scrollWidth / 3;
+      if (-mx > w) mx += w;
+      track.style.transform = `translateX(${mx}px)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 
-  // Lightbox
-  const real = (S.events||[]).filter(e => e.src);
+  // Lightbox für alle Fotos (Live + Porträts)
+  const zoomImgs = () => [...document.querySelectorAll("figure.zoom img")];
   const lb = document.getElementById("lb"), lbi = lb.querySelector("img");
-  let cur = 0;
-  const show = i => { cur = (i + real.length) % real.length; lbi.src = real[cur].src; lbi.alt = real[cur].alt || ""; lb.classList.add("on"); };
-  document.getElementById("grid").addEventListener("click", e => { const f = e.target.closest("figure"); if (f && real.length && !f.classList.contains("stage")) show(+f.dataset.i); });
+  let list = [], cur = 0;
+  const show = i => { cur = (i + list.length) % list.length; lbi.src = list[cur].src; lbi.alt = list[cur].alt; lb.classList.add("on"); };
+  document.addEventListener("click", e => { const img = e.target.closest("figure.zoom img"); if (!img) return; list = zoomImgs(); show(list.indexOf(img)); });
   lb.querySelector(".x").onclick = () => lb.classList.remove("on");
   lb.querySelector(".p").onclick = () => show(cur - 1);
   lb.querySelector(".n").onclick = () => show(cur + 1);

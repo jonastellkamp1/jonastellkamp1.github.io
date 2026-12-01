@@ -5,8 +5,13 @@ window.SITE = {
   heroReels: ["media/reels/02-annisokay.mp4", "media/reels/01-bts.mp4"],       // z. B. ["media/reels/01.mp4", "media/reels/02.mp4", "media/reels/03.mp4"]
 
   // Events & Live: { src, alt, form }  form: "" normal, "w" breit, "t" hoch
-  events: [
-    { src: "media/events/01-portrait.jpg", alt: "Schwarz-Weiß-Porträt einer Frau mit Krone aus Metallspitzen", form: "t" }
+  events: [],
+
+  // Porträts & Shootings: { src, alt }  (Hochformat 4:5 wirkt am besten)
+  portraits: [
+    { src: "media/portraits/01-portrait.jpg", alt: "Schwarz-Weiß-Porträt einer Frau mit Krone aus Metallspitzen" },
+    { src: "media/portraits/02-portrait.jpg", alt: "Porträt einer Frau mit Hörner-Geste vor orange-gelbem Licht" },
+    { src: "media/portraits/03-throatcut.jpg", alt: "Musiker mit Fischerhut, Gesicht im Schatten, mit grafischem Fadenkreuz" }
   ],
 
   // Reels: { src, poster, title }

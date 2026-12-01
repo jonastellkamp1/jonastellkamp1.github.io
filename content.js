@@ -114,13 +114,16 @@ window.SITE = {
     { src: "media/reels/03-dogbite.mp4", poster: "media/reels/03-dogbite.jpg", title: "Dogbite · Live" },
     { src: "media/reels/12-tourteaser-2027.mp4", poster: "media/reels/12-tourteaser-2027.jpg", title: "Kanonenfieber · Tourteaser 2027" },
     { src: "media/reels/07-kanonenfieber-graspop.mp4", poster: "media/reels/07-kanonenfieber-graspop.jpg", title: "Kanonenfieber · Graspop" },
+    { src: "media/reels/15-detartrated.mp4", poster: "media/reels/15-detartrated.jpg", title: "Detartrated · Live" },
     { src: "media/reels/08-glanzlichter.mp4", poster: "media/reels/08-glanzlichter.jpg", title: "Vibecheck · Rock am Ring" },
-    { src: "media/reels/05-kanonenfieber-novarock.mp4", poster: "media/reels/05-kanonenfieber-novarock.jpg", title: "Kanonenfieber · Nova Rock" },
     { src: "media/reels/04-heaven-shall-burn.mp4", poster: "media/reels/04-heaven-shall-burn.jpg", title: "Heaven Shall Burn · Live in Frankfurt" },
     { src: "media/reels/06-non-est-deus-hellfest.mp4", poster: "media/reels/06-non-est-deus-hellfest.jpg", title: "Non Est Deus · Hellfest" },
-    { src: "media/reels/09-heaven-shall-burn-braunschweig.mp4", poster: "media/reels/09-heaven-shall-burn-braunschweig.jpg", title: "Heaven Shall Burn · Live in Braunschweig" },
+    { src: "media/reels/16-heaven-shall-burn-lindau.mp4", poster: "media/reels/16-heaven-shall-burn-lindau.jpg", title: "Heaven Shall Burn · Live in Lindau" },
+    { src: "media/reels/05-kanonenfieber-novarock.mp4", poster: "media/reels/05-kanonenfieber-novarock.jpg", title: "Kanonenfieber · Nova Rock" },
     { src: "media/reels/10-graz.mp4", poster: "media/reels/10-graz.jpg", title: "Live in Graz" },
     { src: "media/reels/13-ratata.mp4", poster: "media/reels/13-ratata.jpg", title: "Ratata · Live" },
+    { src: "media/reels/09-heaven-shall-burn-braunschweig.mp4", poster: "media/reels/09-heaven-shall-burn-braunschweig.jpg", title: "Heaven Shall Burn · Live in Braunschweig" },
+    { src: "media/reels/14-a2-prints.mp4", poster: "media/reels/14-a2-prints.jpg", title: "A2 Prints · Studio" },
     { src: "media/reels/01-bts.mp4", poster: "media/reels/01-bts.jpg", title: "Behind the Scenes" }
   ],
 

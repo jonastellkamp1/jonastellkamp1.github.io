@@ -8,7 +8,7 @@
 <meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
 <meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
 <meta property="og:image" content="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,7 +33,12 @@
       <p>Foto, Video und Content für Konzerte, Festivals und große Hallen. <b>Einfach, einfach. Punkt.</b></p>
       <a class="cta" href="#kontakt">Kontakt aufnehmen</a>
     </div>
-    <div class="hero-reels" id="heroReels"></div>
+    <div class="hero-social" id="heroSocial">
+      <p class="hs-kicker"><span class="hs-dot" aria-hidden="true"></span>Social first</p>
+      <p class="hs-title">Für den Feed gemacht.</p>
+      <div class="hero-reels" id="heroReels"></div>
+      <a class="hs-more" href="#reels">Alle Reels ↓</a>
+    </div>
   </div>
   <a class="scroll-hint" href="#events" aria-label="Nach unten scrollen"><span></span></a>
 </section>
@@ -114,7 +119,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=12"></script>
+<script src="content.js?v=13"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -127,7 +132,8 @@
   const hm = document.getElementById("heroMedia");
   if (S.hero) { hm.classList.remove("stage"); hm.innerHTML = /\.mp4$/i.test(S.hero) ? `<video src="${esc(S.hero)}" autoplay muted loop playsinline></video>` : `<img src="${esc(S.hero)}" alt="">`; }
   const hr = (S.heroReels && S.heroReels.length) ? S.heroReels.slice(0, 3) : (S.hero ? [] : [null, null, null]);
-  document.getElementById("heroReels").innerHTML = hr.map((src,i) => src ? `<a class="r" href="#reels"><video src="${esc(src)}" autoplay muted loop playsinline></video></a>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
+  if (!hr.length) document.getElementById("heroSocial").remove();
+  document.getElementById("heroReels").innerHTML = hr.map((src,i) => src ? `<a class="r" href="#reels"><video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/, ".jpg"))}" autoplay muted loop playsinline></video></a>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
 
   // Laufband
   const words = ["Konzerte","Festivals","Reels","Backstage","Porträts","Aftermovies","Shows","Content"];

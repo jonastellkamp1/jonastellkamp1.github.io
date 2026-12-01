@@ -209,3 +209,22 @@ h2 .outline{-webkit-text-stroke-width:1.5px}
 .vid figcaption{flex-direction:column;justify-content:flex-start}
 .vid-more{color:var(--acc);text-decoration:none;font-size:14px;margin-top:4px}
 .vid-more:hover{text-decoration:underline}
+
+/* Hero: Social-Block mit drei Reels */
+.hero-social{display:flex;flex-direction:column;align-items:flex-start}
+.hs-kicker{display:flex;align-items:center;gap:8px;margin:0;font:600 12px "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.hs-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(255,122,61,.7);animation:hsPulse 1.8s infinite}
+@keyframes hsPulse{0%{box-shadow:0 0 0 0 rgba(255,122,61,.6)}70%{box-shadow:0 0 0 10px rgba(255,122,61,0)}100%{box-shadow:0 0 0 0 rgba(255,122,61,0)}}
+.hero .hs-title{font:400 clamp(24px,2.4vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--ink);margin:6px 0 16px;max-width:none}
+.hero-social .hero-reels{align-items:flex-end}
+.hero-social .hero-reels .r{width:clamp(92px,9.5vw,140px);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.hero-social .hero-reels .r:nth-child(2){margin-bottom:18px;outline-color:var(--acc)}
+.hs-more{margin-top:14px;color:#ddd9d1;font:500 14px "Space Grotesk",sans-serif;text-decoration:none}
+.hs-more:hover{color:var(--acc)}
+@media (max-width:560px){
+ .hero-social .hero-reels .r:nth-child(n+3){display:block}
+ .hero-social .hero-reels .r{width:calc((100vw - 2*max(4vw,16px) - 24px)/3)}
+ .hs-more{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hs-dot{animation:none}}
+.hs-kicker,.hero .hs-title,.hs-more{text-shadow:0 2px 14px rgba(0,0,0,.7)}

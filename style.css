@@ -250,3 +250,16 @@ html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero .hs-title{font-size:24px}
 }
 .hero-social{opacity:.95}
+
+/* Handy: Live-Galerie als seitlicher Streifen (2 Reihen) statt endlos nach unten */
+.grid-bar{display:none}
+@media (max-width:560px){
+ #grid{grid-template-columns:none;grid-auto-flow:column dense;grid-template-rows:repeat(2,38vw);grid-auto-columns:57vw;gap:8px;overflow-x:auto;overflow-y:hidden;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ #grid::-webkit-scrollbar{display:none}
+ #grid figure,#grid figure.w{grid-column:auto;grid-row:auto;aspect-ratio:auto;height:100%}
+ #grid figure.t{grid-column:auto;grid-row:span 2}
+ #grid figure.b{grid-column:auto;grid-row:auto}
+ .grid-bar{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--mut);font-size:13px}
+ .grid-bar i{flex:1;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;font-style:normal}
+ .grid-bar i b{display:block;height:100%;width:0;background:var(--acc)}
+}

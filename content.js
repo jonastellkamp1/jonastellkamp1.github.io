@@ -45,6 +45,7 @@ window.SITE = {
     { id: "goA3bfp22Tw", title: "Summer Breeze 2026 · Official Aftermovie", role: "Camera Operator · Lightup Production", thumb: "media/videos/summer-breeze-2026.jpg" },
     { id: "4JkbEj5NNwc", title: "Kanonenfieber · Dicke Bertha (live at Kanonenfest 2026)", role: "Kamera · offizielles Live-Video", thumb: "media/videos/kanonenfieber-dicke-bertha.jpg" },
     { id: "mGD9oL5xQQQ", title: "Noah068 feat. Leo06acht · Unterwegs", role: "Musikvideo komplett · Konzept, Kamera & Schnitt", thumb: "media/videos/noah068-unterwegs.jpg" },
+    { id: "hiFjp8sM27k", title: "Full Force Festival 2024 · Welcome to your Holidays!", role: "Videoteam", thumb: "media/videos/full-force-2024.jpg" },
     { id: "zJAw-8UVmSc", title: "Paleface Swiss · CURSED Album-Interview", role: "Konzept, Redaktion, Kamera & Interview · für Impericon", thumb: "media/videos/paleface-swiss-cursed.jpg" },
     { id: "vo0CnLn-aNc", title: "Hunger Podcast #11 · Dogbite", role: "Host · mein Interview-Podcast", thumb: "media/videos/hunger-11-dogbite.jpg", more: { label: "Alle Folgen auf YouTube", url: "https://www.youtube.com/@HUNGERPODCAST" } }
   ],

@@ -39,14 +39,15 @@ window.SITE = {
     { src: "media/reels/01-bts.mp4", poster: "media/reels/01-bts.jpg", title: "Behind the Scenes" }
   ],
 
-  // YouTube-Mitarbeiten: { id, title, role, thumb }  (Vorschaubild liegt lokal, YouTube lädt erst nach Klick)
+  // YouTube-Mitarbeiten: { id, title, role, thumb, more: { label, url } }  (Vorschaubild liegt lokal, YouTube lädt erst nach Klick)
   videos: [
-    { id: "goA3bfp22Tw", title: "Summer Breeze 2026 · Official Aftermovie", role: "Camera Operator · Lightup Production", thumb: "media/videos/summer-breeze-2026.jpg" }
+    { id: "goA3bfp22Tw", title: "Summer Breeze 2026 · Official Aftermovie", role: "Camera Operator · Lightup Production", thumb: "media/videos/summer-breeze-2026.jpg" },
+    { id: "zJAw-8UVmSc", title: "Paleface Swiss · CURSED Album-Interview", role: "Konzept, Redaktion, Kamera & Interview · für Impericon", thumb: "media/videos/paleface-swiss-cursed.jpg" },
+    { id: "vo0CnLn-aNc", title: "Hunger Podcast #11 · Dogbite", role: "Host · mein Interview-Podcast", thumb: "media/videos/hunger-11-dogbite.jpg", more: { label: "Alle Folgen auf YouTube", url: "https://www.youtube.com/@HUNGERPODCAST" } }
   ],
 
   // Externe Videos (nur verlinken, nicht hochladen)
   links: [
     // { label: "Summer Breeze 2025 – Official Aftermovie", url: "" },
-    // { label: "Hunger Podcast auf YouTube", url: "" }
   ]
 };

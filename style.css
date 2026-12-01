@@ -468,3 +468,15 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
  #reelList .reel .snd{left:10px;right:auto;bottom:10px}
 }
 .contact h2 .line>span{color:var(--ink)}.contact h2 .acc{color:var(--acc)}
+/* Handy: Porträts als Wisch-Streifen */
+@media (max-width:560px){
+ #portraitList{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto;grid-template-rows:96vw;gap:8px;row-gap:0;overflow-x:auto;overflow-y:hidden;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px);scrollbar-width:none;overscroll-behavior-x:contain}
+ #portraitList::-webkit-scrollbar{display:none}
+ #portraitList figure,#portraitList figure.q,#portraitList figure.q2,#portraitList figure:last-child:nth-child(odd),#portraitList figure:last-child:nth-child(3n+1),#portraitList figure:nth-last-child(2):nth-child(odd){grid-column:auto;height:100%;width:auto;aspect-ratio:4/5;transform:none}
+ #portraitList figure.q,#portraitList figure.q2{aspect-ratio:10/7}
+}
+@media (max-width:560px){
+ #portraitList{grid-template-rows:82vw;grid-auto-columns:max-content}
+ #portraitList figure,#portraitList figure:last-child:nth-child(odd),#portraitList figure:last-child:nth-child(3n+1),#portraitList figure:nth-last-child(2):nth-child(odd){width:65.6vw;aspect-ratio:auto}
+ #portraitList figure.q,#portraitList figure.q2{width:88vw;aspect-ratio:auto}
+}

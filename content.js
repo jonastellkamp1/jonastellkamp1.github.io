@@ -97,7 +97,7 @@ window.SITE = {
     { src: "media/portraits/06-facepaint.jpg", alt: "Porträt mit Corpsepaint und hochstehenden Haaren vor rotem Hintergrund" },
     { src: "media/portraits/03-throatcut.jpg", alt: "Musiker mit Fischerhut, Gesicht im Schatten, mit grafischem Fadenkreuz" },
     { src: "media/portraits/09-spiegel-efeu.jpg", alt: "Frau hinter einem runden Spiegel mit Ausschnitten für Augen und Mund, umgeben von Efeu" },
-    { src: "media/portraits/13-liegend.jpg", alt: "Frau in schwarzem Kleid liegt mit ausgebreitetem Haar auf weißem Boden", form: "q" },
+    { src: "media/portraits/13-liegend.jpg", alt: "Frau in schwarzem Kleid liegt mit ausgebreitetem Haar auf weißem Boden", form: "q", pos: "12% 50%" },
     { src: "media/portraits/10-blond.jpg", alt: "Musiker mit blondem Haar blickt nachdenklich nach unten", form: "q" },
     { src: "media/portraits/08-langhaar.jpg", alt: "Schwarz-Weiß: Musiker mit langen Haaren im Container-Gang" },
     { src: "media/portraits/12-schwarze-naegel.jpg", alt: "Nahaufnahme: Gesicht mit Sommersprossen zwischen Händen mit schwarzen Nägeln" },

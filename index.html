@@ -10,7 +10,7 @@
 <meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
 <meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
 <meta property="og:image" content="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -89,6 +89,7 @@
   <h2 class="split">Gesichter<br><span class="outline">hinter dem Lärm.</span></h2>
   <p class="intro rv">Bandfotos, Künstlerporträts und Shootings mit Konzept – inszeniert, dunkel, mit Charakter.</p>
   <div class="portraits" id="portraitList"></div>
+  <div class="grid-bar" aria-hidden="true"><span>Wischen</span><i><b id="portProg"></b></i><span id="portCount"></span></div>
 </section>
 
 <section class="band" id="about">
@@ -139,7 +140,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=49"></script>
+<script src="content.js?v=50"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -261,7 +262,7 @@
     g.addEventListener("click", hold);
     g.addEventListener("scroll", () => { const m = g.scrollWidth - g.clientWidth; prog.style.width = (m > 0 ? g.scrollLeft / m * 100 : 0) + "%"; }, {passive:true});
     const step = now => {
-      if (mq.matches && vis && !reduce && now > pauseUntil && !document.querySelector(".lb.open, .lightbox.open")) {
+      if (mq.matches && vis && !reduce && now > pauseUntil && !document.querySelector(".lb.on")) {
         const m = g.scrollWidth - g.clientWidth;
         acc += 0.5 * dir;
         if (Math.abs(acc) >= 1) { g.scrollLeft += Math.trunc(acc); acc -= Math.trunc(acc); }
@@ -280,6 +281,31 @@
     if (!r || !prog) return;
     cnt.textContent = r.querySelectorAll(".reel").length + " Reels";
     r.addEventListener("scroll", () => { const m = r.scrollWidth - r.clientWidth; prog.style.width = (m > 0 ? r.scrollLeft / m * 100 : 0) + "%"; }, {passive:true});
+  })();
+
+
+  // Handy: Porträts als Wisch-Streifen, läuft langsam von selbst
+  (() => {
+    const g = document.getElementById("portraitList"), prog = document.getElementById("portProg"), cnt = document.getElementById("portCount");
+    if (!g || !prog) return;
+    const mq = matchMedia("(max-width:560px)");
+    cnt.textContent = g.children.length + " Porträts";
+    let vis = false, pauseUntil = 0, dir = 1, acc = 0;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, {threshold:.4}).observe(g);
+    const hold = () => { pauseUntil = performance.now() + 5000; };
+    ["pointerdown","touchstart","wheel","click"].forEach(ev => g.addEventListener(ev, hold, {passive:true}));
+    g.addEventListener("scroll", () => { const m = g.scrollWidth - g.clientWidth; prog.style.width = (m > 0 ? g.scrollLeft / m * 100 : 0) + "%"; }, {passive:true});
+    const step = now => {
+      if (mq.matches && vis && !reduce && now > pauseUntil && !document.querySelector(".lb.on")) {
+        const m = g.scrollWidth - g.clientWidth;
+        acc += 0.5 * dir;
+        if (Math.abs(acc) >= 1) { g.scrollLeft += Math.trunc(acc); acc -= Math.trunc(acc); }
+        if (g.scrollLeft >= m - 1) { dir = -1; pauseUntil = now + 2500; }
+        else if (g.scrollLeft <= 0 && dir < 0) { dir = 1; pauseUntil = now + 2500; }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   })();
 
   // Scroll-Effekte: Navigation, Hero-Parallaxe

@@ -12,7 +12,6 @@ window.SITE = {
     { src: "media/events/04-konfetti-halle.jpg", alt: "Konfettiregen über dem Publikum in einer Konzerthalle" },
     { src: "media/events/05-flammenwerfer.jpg", alt: "Performer mit Totenkopfmaske und Flammenwerfer im roten Nebel" },
     { src: "media/events/06-sprung.jpg", alt: "Schwarz-Weiß: Sänger springt mit Mikrofonkabel von der Bühne", form: "t" },
-    { src: "media/events/07-crowdsurfer-mandora.jpg", alt: "Crowdsurfer vor Pyrotechnik an der Mandora Stage bei Rock am Ring", form: "b" },
     { src: "media/events/08-lichtermeer.jpg", alt: "Schwarz-Weiß: Sänger von hinten vor einem Meer aus Handylichtern", form: "w" },
     { src: "media/events/09-flammen-buehne.jpg", alt: "Band in Pose auf dem Bühnensteg vor Flammensäulen" },
     { src: "media/events/10-kreuz.jpg", alt: "Maskierter Sänger hält ein Kreuz in rot-blauem Licht", form: "t" },
@@ -39,8 +38,8 @@ window.SITE = {
     { src: "media/events/33-strudel.jpg", alt: "Schwarz-Weiß: Publikum von oben als Strudel mit Bewegungsunschärfe" },
     { src: "media/events/34-crowdsurferin-kuss.jpg", alt: "Schwarz-Weiß: Crowdsurferin mit Kussmund wird vom Security aufgefangen" },
     { src: "media/events/35-maske-gruen.jpg", alt: "Maskierter Musiker im Kapuzenpulli in grünem Licht", form: "t" },
-    { src: "media/events/36-saenger-im-publikum.jpg", alt: "Schwarz-Weiß: Sänger lehnt sich zu den Fans in der ersten Reihe", form: "w" },
-    { src: "media/events/37-saenger-crowdsurfing.jpg", alt: "Schwarz-Weiß: Sänger surft über das Publikum und reckt das Mikro hoch", form: "w" }
+    { src: "media/events/36-saenger-im-publikum.jpg", alt: "Schwarz-Weiß: Sänger lehnt sich zu den Fans in der ersten Reihe" },
+    { src: "media/events/37-saenger-crowdsurfing.jpg", alt: "Schwarz-Weiß: Sänger surft über das Publikum und reckt das Mikro hoch" }
   ],
 
   // Porträts & Shootings: { src, alt, form }  Hochformat 4:5, form "q" für Querformat

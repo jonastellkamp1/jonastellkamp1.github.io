@@ -36,6 +36,7 @@ window.SITE = {
   // Reels: { src, poster, title }
   reels: [
     { src: "media/reels/02-annisokay.mp4", poster: "media/reels/02-annisokay.jpg", title: "Annisokay · Live in Oelde" },
+    { src: "media/reels/03-dogbite.mp4", poster: "media/reels/03-dogbite.jpg", title: "Dogbite · Live" },
     { src: "media/reels/01-bts.mp4", poster: "media/reels/01-bts.jpg", title: "Behind the Scenes" }
   ],
 

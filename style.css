@@ -311,3 +311,11 @@ html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .show-count{display:none}
 }
 @media (prefers-reduced-motion:reduce){.show.swap .show-frame,.show.swap .show-title{animation:none}}
+/* Dreh-Animation beim Videowechsel */
+.show-stage{transform-style:preserve-3d}
+.show-frame{transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.show-ghost{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none}
+.show-ghost .vid-btn{display:none}
+.show-title span{display:inline-block;transform-origin:50% 60%}
+.show-title span.sp{width:.25em}
+.show.swap .show-frame,.show.swap .show-title{animation:none}

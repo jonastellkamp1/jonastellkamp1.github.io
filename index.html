@@ -10,7 +10,7 @@
 <meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
 <meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
 <meta property="og:image" content="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -133,7 +133,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=37"></script>
+<script src="content.js?v=38"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -168,8 +168,16 @@
     const pad = n => String(n).padStart(2, "0");
     thumbs.innerHTML = vids.map((v, i) => `<button type="button" aria-label="${esc(v.title)}" data-i="${i}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ""}</button>`).join("");
     const fit = () => { ttl.style.fontSize = ""; const max = stage.clientWidth * 1.08; let fs = parseFloat(getComputedStyle(ttl).fontSize); while (ttl.scrollWidth > max && fs > 28) { fs -= 4; ttl.style.fontSize = fs + "px"; } };
-    const go = i => {
-      i = (i + vids.length) % vids.length; if (i === cur) return; cur = i; const v = vids[i];
+    const flip = !reduce && "animate" in Element.prototype;
+    const go = (i, dir) => {
+      i = (i + vids.length) % vids.length; if (i === cur) return;
+      if (dir === undefined) dir = i > cur ? 1 : -1;
+      const first = cur < 0; cur = i; const v = vids[i];
+      if (flip && !first) {
+        const old = frame.cloneNode(true); old.removeAttribute("id"); old.classList.add("show-ghost"); old.querySelectorAll("iframe").forEach(f => f.remove());
+        stage.insertBefore(old, frame);
+        old.animate([{ transform: "perspective(1800px) rotateY(0deg) translateX(0)", opacity: 1, filter: "brightness(1)" }, { transform: `perspective(1800px) rotateY(${dir * 75}deg) translateX(${dir * -35}%)`, opacity: 0, filter: "brightness(.3)" }], { duration: 900, easing: "cubic-bezier(.7,0,.25,1)", fill: "forwards" }).onfinish = () => old.remove();
+      }
       show.classList.remove("playing");
       frame.innerHTML = `<button type="button" class="vid-play" aria-label="${esc(v.title)} abspielen">${v.thumb ? `<img src="${esc(v.thumb)}" alt="">` : ""}<span class="vid-btn" aria-hidden="true"></span></button>`;
       frame.querySelector(".vid-play").addEventListener("click", () => {
@@ -179,22 +187,28 @@
         frame.innerHTML = ""; frame.appendChild(f); show.classList.add("playing");
       });
       bg.style.backgroundImage = v.thumb ? `url("${v.thumb}")` : "";
-      ttl.textContent = v.short || v.title;
+      const word = v.short || v.title;
+      ttl.setAttribute("aria-label", word);
+      ttl.innerHTML = [...word].map(ch => ch === " " ? "<span class=\"sp\"> </span>" : `<span aria-hidden="true">${esc(ch)}</span>`).join("");
       role.textContent = v.role || "";
       tag.innerHTML = v.more && v.more.url ? `<a href="${esc(v.more.url)}" target="_blank" rel="noopener">${esc(v.more.label)} ↗</a>` : esc(v.tag || "");
       count.innerHTML = `${pad(i + 1)}<small> / ${pad(vids.length)}</small>`;
       thumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
       const a = thumbs.children[i]; if (a) thumbs.scrollTo({ left: a.offsetLeft - thumbs.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
-      show.classList.remove("swap"); void show.offsetWidth; show.classList.add("swap");
+      if (flip && !first) {
+        frame.animate([{ transform: `perspective(1800px) rotateY(${dir * -75}deg) translateX(${dir * 35}%)`, opacity: 0, filter: "brightness(.3)" }, { transform: "perspective(1800px) rotateY(0deg) translateX(0)", opacity: 1, filter: "brightness(1)" }], { duration: 950, easing: "cubic-bezier(.7,0,.25,1)" });
+        const ls = [...ttl.children], n = ls.length;
+        ls.forEach((s, k) => { const o = dir > 0 ? k : n - 1 - k; s.animate([{ transform: `perspective(600px) rotateY(${dir * -180}deg)`, opacity: 0 }, { offset: .35, opacity: 1 }, { transform: "perspective(600px) rotateY(0deg)", opacity: 1 }], { duration: 900, delay: 180 + o * 45, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" }); });
+      }
       requestAnimationFrame(fit);
     };
-    document.getElementById("showPrev").addEventListener("click", () => go(cur - 1));
-    document.getElementById("showNext").addEventListener("click", () => go(cur + 1));
+    document.getElementById("showPrev").addEventListener("click", () => go(cur - 1, -1));
+    document.getElementById("showNext").addEventListener("click", () => go(cur + 1, 1));
     thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
-    show.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+    show.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1, -1); if (e.key === "ArrowRight") go(cur + 1, 1); });
     let sx = null;
     stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50 && !show.classList.contains("playing")) go(cur + (dx < 0 ? 1 : -1)); });
+    stage.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50 && !show.classList.contains("playing")) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
     addEventListener("resize", fit);
     document.fonts && document.fonts.ready.then(fit);
     go(0);

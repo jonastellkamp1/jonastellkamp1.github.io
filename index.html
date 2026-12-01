@@ -10,7 +10,7 @@
 <meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
 <meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
 <meta property="og:image" content="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=37">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -66,7 +66,19 @@
   <p class="kicker rv">Produktionen</p>
   <h2 class="split">Mit an Bord.</h2>
   <p class="intro rv">Aftermovies, Musikvideos, Interviews und mein eigener Podcast – Produktionen, bei denen ich hinter der Kamera stand.</p>
-  <div class="videos" id="videoList"></div>
+  <div class="show" id="show">
+    <div class="show-bg" id="showBg"></div>
+    <div class="show-shade"></div>
+    <button type="button" class="show-nav prev" id="showPrev" aria-label="Vorheriges Video"><span aria-hidden="true">‹</span></button>
+    <div class="show-stage" id="showStage">
+      <div class="show-frame" id="showFrame"></div>
+      <h3 class="show-title" id="showTitle" aria-live="polite"></h3>
+      <div class="show-meta"><span id="showRole"></span><span id="showTag"></span></div>
+    </div>
+    <button type="button" class="show-nav next" id="showNext" aria-label="Nächstes Video"><span aria-hidden="true">›</span></button>
+    <div class="show-thumbs" id="showThumbs"></div>
+    <div class="show-count" id="showCount"></div>
+  </div>
   <p class="yt-note rv">Beim Abspielen wird das Video von YouTube geladen. Dabei werden Daten an YouTube übertragen – mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 </section>
 
@@ -89,7 +101,7 @@
       <ul class="credits">
         <li><a href="https://www.youtube.com/watch?v=goA3bfp22Tw" target="_blank" rel="noopener"><b>Summer Breeze Open Air 2024–2026</b><span>Camera Operator · Official Aftermovie ↗</span></a></li>
         <li><a href="https://www.youtube.com/watch?v=DWrw2K7LYdI" target="_blank" rel="noopener"><b>splash! Festival 2023</b><span>Head of Production · Aftermovie ↗</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=yFxnY_bZT6E" target="_blank" rel="noopener"><b>Full Force Festival 2023</b><span>Head of Production · Videoteam ↗</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=hiFjp8sM27k" target="_blank" rel="noopener"><b>Full Force Festival 2023–2024</b><span>Head of Production · Videoteam ↗</span></a></li>
         <li><b>MDR 2012–2025</b><span>Assistant Producer · 1. Aufnahmeleiter</span></li>
       </ul>
       <p class="quals">Zertifizierter Content Marketing Manager · Kaufmann für audiovisuelle Medien · Green Consultant</p>
@@ -121,7 +133,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=35"></script>
+<script src="content.js?v=37"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -149,15 +161,43 @@
   const vids = S.videos || [];
   if (!vids.length) document.getElementById("videos").remove();
   else {
-    document.getElementById("videoList").innerHTML = vids.map(v => `<figure class="vid rv"><button type="button" class="vid-play" data-id="${esc(v.id)}" aria-label="${esc(v.title)} abspielen">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ""}<span class="vid-btn" aria-hidden="true"></span></button><figcaption><b>${esc(v.title)}</b>${v.role ? `<span>${esc(v.role)}</span>` : ""}${v.more && v.more.url ? `<a class="vid-more" href="${esc(v.more.url)}" target="_blank" rel="noopener">${esc(v.more.label)} ↗</a>` : ""}</figcaption></figure>`).join("");
-    document.querySelectorAll(".vid-play").forEach(b => b.addEventListener("click", () => {
-      const f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.id) + "?autoplay=1&rel=0";
-      f.title = b.getAttribute("aria-label").replace(/ abspielen$/, "");
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      b.replaceWith(f);
-    }));
+    const show = document.getElementById("show"), bg = document.getElementById("showBg"), frame = document.getElementById("showFrame"),
+          ttl = document.getElementById("showTitle"), role = document.getElementById("showRole"), tag = document.getElementById("showTag"),
+          thumbs = document.getElementById("showThumbs"), count = document.getElementById("showCount"), stage = document.getElementById("showStage");
+    let cur = -1;
+    const pad = n => String(n).padStart(2, "0");
+    thumbs.innerHTML = vids.map((v, i) => `<button type="button" aria-label="${esc(v.title)}" data-i="${i}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ""}</button>`).join("");
+    const fit = () => { ttl.style.fontSize = ""; const max = stage.clientWidth * 1.08; let fs = parseFloat(getComputedStyle(ttl).fontSize); while (ttl.scrollWidth > max && fs > 28) { fs -= 4; ttl.style.fontSize = fs + "px"; } };
+    const go = i => {
+      i = (i + vids.length) % vids.length; if (i === cur) return; cur = i; const v = vids[i];
+      show.classList.remove("playing");
+      frame.innerHTML = `<button type="button" class="vid-play" aria-label="${esc(v.title)} abspielen">${v.thumb ? `<img src="${esc(v.thumb)}" alt="">` : ""}<span class="vid-btn" aria-hidden="true"></span></button>`;
+      frame.querySelector(".vid-play").addEventListener("click", () => {
+        const f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0";
+        f.title = v.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+        frame.innerHTML = ""; frame.appendChild(f); show.classList.add("playing");
+      });
+      bg.style.backgroundImage = v.thumb ? `url("${v.thumb}")` : "";
+      ttl.textContent = v.short || v.title;
+      role.textContent = v.role || "";
+      tag.innerHTML = v.more && v.more.url ? `<a href="${esc(v.more.url)}" target="_blank" rel="noopener">${esc(v.more.label)} ↗</a>` : esc(v.tag || "");
+      count.innerHTML = `${pad(i + 1)}<small> / ${pad(vids.length)}</small>`;
+      thumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+      const a = thumbs.children[i]; if (a) thumbs.scrollTo({ left: a.offsetLeft - thumbs.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+      show.classList.remove("swap"); void show.offsetWidth; show.classList.add("swap");
+      requestAnimationFrame(fit);
+    };
+    document.getElementById("showPrev").addEventListener("click", () => go(cur - 1));
+    document.getElementById("showNext").addEventListener("click", () => go(cur + 1));
+    thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+    show.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+    let sx = null;
+    stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50 && !show.classList.contains("playing")) go(cur + (dx < 0 ? 1 : -1)); });
+    addEventListener("resize", fit);
+    document.fonts && document.fonts.ready.then(fit);
+    go(0);
   }
   document.getElementById("links").innerHTML = (S.links||[]).filter(l => l.url).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
 

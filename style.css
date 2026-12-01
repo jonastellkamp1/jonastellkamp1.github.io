@@ -480,3 +480,18 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
  #portraitList figure,#portraitList figure:last-child:nth-child(odd),#portraitList figure:last-child:nth-child(3n+1),#portraitList figure:nth-last-child(2):nth-child(odd){width:65.6vw;aspect-ratio:auto}
  #portraitList figure.q,#portraitList figure.q2{width:88vw;aspect-ratio:auto}
 }
+/* Navigation: Handy zweizeilig, Menü seitlich scrollbar */
+.nav-ig-m{display:none!important}
+@media (max-width:560px){
+ html{scroll-padding-top:112px}
+ .nav{flex-wrap:wrap;padding:12px 16px 0}
+ .nav-ig-m{display:grid!important;color:var(--ink)}
+ .nav-ig-m .ig-ic{width:22px;height:22px}
+ .nav ul{order:3;width:calc(100% + 32px);margin:10px -16px 0;padding:10px 16px 12px;gap:24px;font-size:12px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .nav ul::-webkit-scrollbar{display:none}
+ .nav ul li{flex:0 0 auto}
+ .nav ul li.hide-m{display:list-item}
+ .nav ul li.ig-li{display:none}
+ .nav ul li:last-child{padding-right:24px}
+ .hero{padding-top:112px}
+}

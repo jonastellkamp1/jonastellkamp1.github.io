@@ -319,3 +319,5 @@ html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .show-title span{display:inline-block;transform-origin:50% 60%}
 .show-title span.sp{width:.25em}
 .show.swap .show-frame,.show.swap .show-title{animation:none}
+/* Bilder immer in voller Farbe und Helligkeit, Hover zoomt nur */
+.portraits img,.portraits figure:hover img,.vid-play img,.vid-play:hover img,.show-frame img,.show-frame .vid-play:hover img{filter:none}

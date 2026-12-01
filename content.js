@@ -39,6 +39,11 @@ window.SITE = {
     { src: "media/reels/01-bts.mp4", poster: "media/reels/01-bts.jpg", title: "Behind the Scenes" }
   ],
 
+  // YouTube-Mitarbeiten: { id, title, role, thumb }  (Vorschaubild liegt lokal, YouTube lädt erst nach Klick)
+  videos: [
+    { id: "goA3bfp22Tw", title: "Summer Breeze 2026 · Official Aftermovie", role: "Camera Operator · Lightup Production", thumb: "media/videos/summer-breeze-2026.jpg" }
+  ],
+
   // Externe Videos (nur verlinken, nicht hochladen)
   links: [
     // { label: "Summer Breeze 2025 – Official Aftermovie", url: "" },

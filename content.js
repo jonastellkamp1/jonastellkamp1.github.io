@@ -104,7 +104,8 @@ window.SITE = {
     { id: "mGD9oL5xQQQ", title: "Noah068 feat. Leo06acht · Unterwegs", role: "Musikvideo komplett · Konzept, Kamera & Schnitt", thumb: "media/videos/noah068-unterwegs.jpg" },
     { id: "4JkbEj5NNwc", title: "Kanonenfieber · Dicke Bertha (live at Kanonenfest 2026)", role: "Kamera · offizielles Live-Video", thumb: "media/videos/kanonenfieber-dicke-bertha.jpg" },
     { id: "zJAw-8UVmSc", title: "Paleface Swiss · CURSED Album-Interview", role: "Konzept, Redaktion, Kamera & Interview · für Impericon", thumb: "media/videos/paleface-swiss-cursed.jpg" },
-    { id: "vo0CnLn-aNc", title: "Hunger Podcast #11 · Dogbite", role: "Host · mein Interview-Podcast", thumb: "media/videos/hunger-11-dogbite.jpg", more: { label: "Alle Folgen auf YouTube", url: "https://www.youtube.com/@HUNGERPODCAST" } }
+    { id: "vo0CnLn-aNc", title: "Hunger Podcast #11 · Dogbite", role: "Host · mein Interview-Podcast", thumb: "media/videos/hunger-11-dogbite.jpg", more: { label: "Alle Folgen auf YouTube", url: "https://www.youtube.com/@HUNGERPODCAST" } },
+    { id: "yBKyvgcqnDQ", title: "Das braucht Ihr auf Tour!", role: "Mein Tour-Equipment · eigener Kanal Tellevision", thumb: "media/videos/tellevision-tour-equipment.jpg" }
   ],
 
   // Externe Videos (nur verlinken, nicht hochladen)

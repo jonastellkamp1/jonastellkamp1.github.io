@@ -39,7 +39,12 @@ window.SITE = {
     { src: "media/events/34-crowdsurferin-kuss.jpg", alt: "Schwarz-Weiß: Crowdsurferin mit Kussmund wird vom Security aufgefangen" },
     { src: "media/events/35-maske-gruen.jpg", alt: "Maskierter Musiker im Kapuzenpulli in grünem Licht", form: "t" },
     { src: "media/events/36-saenger-im-publikum.jpg", alt: "Schwarz-Weiß: Sänger lehnt sich zu den Fans in der ersten Reihe" },
-    { src: "media/events/37-saenger-crowdsurfing.jpg", alt: "Schwarz-Weiß: Sänger surft über das Publikum und reckt das Mikro hoch" }
+    { src: "media/events/37-saenger-crowdsurfing.jpg", alt: "Schwarz-Weiß: Sänger surft über das Publikum und reckt das Mikro hoch" },
+    { src: "media/events/38-rot-pommesgabel.jpg", alt: "Sängerin in rotem Licht mit Haarschmuck aus Spitzen und Pommesgabel", form: "t" },
+    { src: "media/events/39-rot-gebeugt.jpg", alt: "Sänger mit blondem Haar beugt sich in rotem Gegenlicht nach vorn", form: "t" },
+    { src: "media/events/40-gitarre-hoch.jpg", alt: "Gitarrist reckt die Gitarre im Gegenlicht nach oben", form: "t" },
+    { src: "media/events/41-wasserdusche.jpg", alt: "Sänger mit Cap schleudert Wasser in blauem Licht", form: "t" },
+    { src: "media/events/42-arena-von-der-buehne.jpg", alt: "Blick von der Bühne über Musiker hinweg auf die volle Arena in blauem Licht", form: "b" }
   ],
 
   // Porträts & Shootings: { src, alt, form }  Hochformat 4:5, form "q" für Querformat

@@ -21,7 +21,16 @@ window.SITE = {
     { src: "media/events/13-zeltbuehne.jpg", alt: "Rot beleuchtete Zeltbühne mit vollem Publikum beim Summer Breeze" },
     { src: "media/events/14-konfetti-crowdsurferin.jpg", alt: "Crowdsurferin im Konfettiregen beim Impericon Festival" },
     { src: "media/events/15-utopia-pyro.jpg", alt: "Pyrotechnik, Luftschlangen und Rauch an der Utopia Stage bei Rock am Ring" },
-    { src: "media/events/16-pyro-halle.jpg", alt: "Flammensäulen auf der Bühne, Crowdsurferin im Vordergrund" }
+    { src: "media/events/16-pyro-halle.jpg", alt: "Flammensäulen auf der Bühne, Crowdsurferin im Vordergrund" },
+    { src: "media/events/17-goldener-anzug.jpg", alt: "Sänger im glitzernden Anzug im orangen Bühnennebel", form: "b" },
+    { src: "media/events/18-messer.jpg", alt: "Sängerin mit blonder Perücke, Messer und Mikrofon in rotem Licht", form: "t" },
+    { src: "media/events/19-thrown-silhouette.jpg", alt: "Silhouette des Sängers vor dem leuchtenden Bandlogo von Thrown", form: "w" },
+    { src: "media/events/20-dead.jpg", alt: "Sängerin im Profil vor blauem Licht und dem Schriftzug DEAD" },
+    { src: "media/events/21-behemoth-sw.jpg", alt: "Schwarz-Weiß: Sänger mit Kopfschmuck und Gitarre, Arme in die Luft" },
+    { src: "media/events/22-flammen-drums.jpg", alt: "Blick vom Schlagzeug auf Flammensäulen und Publikum" },
+    { src: "media/events/23-dornenkrone.jpg", alt: "Schwarz-Weiß: maskierter Sänger mit Dornenkrone und ausgebreiteten Armen" },
+    { src: "media/events/24-summer-breeze-pyro.jpg", alt: "Flammenstrahlen auf der Hauptbühne beim Summer Breeze" },
+    { src: "media/events/25-moshpit.jpg", alt: "Schwarz-Weiß: Mann mit Bandana mitten im Publikum", form: "w" }
   ],
 
   // Porträts & Shootings: { src, alt, form }  Hochformat 4:5, form "q" für Querformat
@@ -29,6 +38,9 @@ window.SITE = {
     { src: "media/portraits/01-portrait.jpg", alt: "Schwarz-Weiß-Porträt einer Frau mit Krone aus Metallspitzen" },
     { src: "media/portraits/02-portrait.jpg", alt: "Porträt einer Frau mit Hörner-Geste vor orange-gelbem Licht" },
     { src: "media/portraits/03-throatcut.jpg", alt: "Musiker mit Fischerhut, Gesicht im Schatten, mit grafischem Fadenkreuz" },
+    { src: "media/portraits/06-facepaint.jpg", alt: "Porträt mit Corpsepaint und hochstehenden Haaren vor rotem Hintergrund" },
+    { src: "media/portraits/07-treppenhaus.jpg", alt: "Schwarz-Weiß: Mann im Treppenhaus zeigt in die Kamera" },
+    { src: "media/portraits/08-langhaar.jpg", alt: "Schwarz-Weiß: Musiker mit langen Haaren im Container-Gang" },
     { src: "media/portraits/04-blau.jpg", alt: "Porträt einer Frau in blauem Licht mit Hand im Gesicht und Metallschmuck", form: "q" },
     { src: "media/portraits/05-haare.jpg", alt: "Schwarz-Weiß-Porträt, Gesicht hinter Haarsträhnen", form: "q" }
   ],

@@ -104,7 +104,7 @@
   // Hero
   const hm = document.getElementById("heroMedia");
   if (S.hero) { hm.classList.remove("stage"); hm.innerHTML = /\.mp4$/i.test(S.hero) ? `<video src="${esc(S.hero)}" autoplay muted loop playsinline></video>` : `<img src="${esc(S.hero)}" alt="">`; }
-  const hr = S.heroReels && S.heroReels.length ? S.heroReels : [null,null,null];
+  const hr = (S.heroReels && S.heroReels.length) ? S.heroReels.slice(0, 3) : (S.hero ? [] : [null, null, null]);
   document.getElementById("heroReels").innerHTML = hr.slice(0,3).map((src,i) => src ? `<div class="r"><video src="${esc(src)}" autoplay muted loop playsinline></video></div>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
 
   // Events
@@ -113,12 +113,21 @@
 
   // Reels
   const rl = S.reels && S.reels.length ? S.reels : Array.from({length:4}, () => ({ph:true}));
-  document.getElementById("reelList").innerHTML = rl.map((r,i) => r.ph ? `<div class="reel rv stage" ${ph(i+2)}></div>` : `<div class="reel rv"><video src="${esc(r.src)}" ${r.poster ? `poster="${esc(r.poster)}"` : ""} muted loop playsinline preload="metadata"></video>${r.title ? `<span>${esc(r.title)}</span>` : ""}</div>`).join("");
+  document.getElementById("reelList").innerHTML = rl.map((r,i) => r.ph ? `<div class="reel rv stage" ${ph(i+2)}></div>` : `<div class="reel rv"><video src="${esc(r.src)}" ${r.poster ? `poster="${esc(r.poster)}"` : ""} muted loop playsinline preload="metadata"></video>${r.title ? `<span>${esc(r.title)}</span>` : ""}<button class="snd" type="button" aria-label="Ton an">Ton an</button></div>`).join("");
   document.getElementById("links").innerHTML = (S.links||[]).filter(l => l.url).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
 
   // Reels nur abspielen, wenn sichtbar
   const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause()), {threshold:.4});
   document.querySelectorAll(".reel video").forEach(v => vio.observe(v));
+
+  // Ton per Klick an/aus (immer nur ein Reel mit Ton)
+  document.getElementById("reelList").addEventListener("click", e => {
+    const box = e.target.closest(".reel"); if (!box) return;
+    const v = box.querySelector("video"), btn = box.querySelector(".snd"); if (!v) return;
+    const on = v.muted;
+    document.querySelectorAll(".reel video").forEach(o => { o.muted = true; const b = o.parentNode.querySelector(".snd"); if (b) { b.textContent = "Ton an"; b.setAttribute("aria-label","Ton an"); } });
+    if (on) { v.muted = false; v.play().catch(()=>{}); btn.textContent = "Ton aus"; btn.setAttribute("aria-label","Ton aus"); }
+  });
 
   // Einblenden
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), {threshold:.12});

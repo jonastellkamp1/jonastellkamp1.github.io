@@ -8,7 +8,7 @@
 <meta property="og:title" content="Jonas Tellkamp – Foto, Video & Content">
 <meta property="og:description" content="Live. Laut. Hochkant. Content für Konzerte, Festivals und große Hallen.">
 <meta property="og:image" content="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -30,7 +30,7 @@
   <div class="hero-in" id="heroIn">
     <div>
       <h1 class="hero-title"><span>Live.</span><span class="outline">Laut.</span><span>Hochkant.</span></h1>
-      <p>Foto, Video und Content für Konzerte, Festivals und große Hallen. <b>Einfach, einfach. Punkt.</b></p>
+      <p>Foto, Video und Content für Konzerte, Festivals und große Hallen.</p>
       <a class="cta" href="#kontakt">Kontakt aufnehmen</a>
     </div>
     <div class="hero-social" id="heroSocial">
@@ -43,7 +43,6 @@
   <a class="scroll-hint" href="#events" aria-label="Nach unten scrollen"><span></span></a>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section class="band" id="events">
   <p class="kicker rv">Events &amp; Live</p>
@@ -108,7 +107,7 @@
 </section>
 
 <footer>
-  <span>© <span id="yr">2026</span> Jonas Tellkamp · Einfach, einfach. Punkt.</span>
+  <span>© <span id="yr">2026</span> Jonas Tellkamp</span>
   <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
 
@@ -119,7 +118,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=14"></script>
+<script src="content.js?v=15"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -134,11 +133,6 @@
   const hr = (S.heroReels && S.heroReels.length) ? S.heroReels.slice(0, 3) : (S.hero ? [] : [null, null, null]);
   if (!hr.length) document.getElementById("heroSocial").remove();
   document.getElementById("heroReels").innerHTML = hr.map((src,i) => src ? `<a class="r" href="#reels"><video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/, ".jpg"))}" autoplay muted loop playsinline></video></a>` : `<div class="r stage" ${ph(i+1)}></div>`).join("");
-
-  // Laufband
-  const words = ["Konzerte","Festivals","Reels","Backstage","Porträts","Aftermovies","Shows","Content"];
-  const run = words.map((w,i) => `<span class="${i % 2 ? "o" : ""}">${w}</span><i>✦</i>`).join("");
-  document.getElementById("track").innerHTML = run + run + run;
 
   // Events & Live
   const forms = ["w","t","","","","w",""];
@@ -191,14 +185,12 @@
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll(".rv, h2.split").forEach(el => rio.observe(el));
 
-  // Scroll-Effekte: Navigation, Hero-Parallaxe, Laufband
-  const nav = document.getElementById("nav"), heroIn = document.getElementById("heroIn"), track = document.getElementById("track");
-  let mx = 0, last = scrollY, vel = 0;
+  // Scroll-Effekte: Navigation, Hero-Parallaxe
+  const nav = document.getElementById("nav"), heroIn = document.getElementById("heroIn");
   const onScroll = () => { nav.classList.toggle("solid", scrollY > 40); };
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
   const tick = () => {
     const y = scrollY, h = innerHeight;
-    vel = vel * 0.9 + (y - last) * 0.1; last = y;
     if (!reduce) {
       if (y < h * 1.2) {
         const t = Math.min(y / h, 1);
@@ -206,10 +198,6 @@
         heroIn.style.opacity = 1 - t * 1.1;
         hm.style.transform = `scale(${1 + t * 0.12}) translateY(${t * 40}px)`;
       }
-      mx -= 0.6 + Math.abs(vel) * 0.25;
-      const w = track.scrollWidth / 3;
-      if (-mx > w) mx += w;
-      track.style.transform = `translateX(${mx}px)`;
     }
     requestAnimationFrame(tick);
   };

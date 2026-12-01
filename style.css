@@ -229,3 +229,4 @@ h2 .outline{-webkit-text-stroke-width:1.5px}
 @media (prefers-reduced-motion:reduce){.hs-dot{animation:none}}
 .hs-kicker,.hero .hs-title,.hs-more{text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .quals{text-align:center;text-wrap:balance}
+h2.split{line-height:1.06}

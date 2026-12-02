@@ -556,3 +556,8 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
 @media (min-width:821px) and (max-width:1099px){.grid figure.smn3{grid-column:span 4;grid-row:span 1;aspect-ratio:auto}}
 @media (min-width:561px) and (max-width:820px){.grid figure.smn{grid-column:span 6}}
 .about .kicker{color:var(--acc)}
+/* Desktop: Reel beim Hovern 20 % größer */
+@media (hover:hover) and (pointer:fine) and (min-width:561px){
+  #reelList .reel{transition:scale .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;will-change:scale}
+  #reelList .reel:hover{scale:1.2;z-index:5;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+}

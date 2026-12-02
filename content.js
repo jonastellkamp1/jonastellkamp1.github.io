@@ -106,6 +106,8 @@ window.SITE = {
   ],
 
   // Reels: { src, poster, title }
+  // Reihenfolge der Reels nur auf dem Handy (Rest folgt in normaler Reihenfolge)
+  reelsMobile: ["12-tourteaser-2027.mp4", "04-heaven-shall-burn.mp4", "02-annisokay.mp4", "01-bts.mp4", "07-kanonenfieber-graspop.mp4", "16-heaven-shall-burn-lindau.mp4", "06-non-est-deus-hellfest.mp4"],
   reels: [
     { src: "media/reels/02-annisokay.mp4", poster: "media/reels/02-annisokay.jpg", title: "Annisokay · Live in Oelde" },
     { src: "media/reels/03-dogbite.mp4", poster: "media/reels/03-dogbite.jpg", title: "Dogbite · Live" },

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <meta name="theme-color" content="#08080a">
-<link rel="stylesheet" href="style.css?v=70">
+<link rel="stylesheet" href="style.css?v=71">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -94,8 +94,8 @@
 </section>
 
 <section class="band" id="portraits">
-  <p class="kicker rv">Porträts &amp; Shootings</p>
-  <h2 class="split">Gesichter<br><span class="outline">hinter dem Lärm.</span></h2>
+  <p class="kicker rv">Shootings &amp; Bandfotos</p>
+  <h2 class="split">Porträts.</h2>
   <p class="intro rv">Bandfotos, Künstlerporträts und Shootings mit Konzept – inszeniert, dunkel, mit Charakter.</p>
   <div class="portraits" id="portraitList"></div>
   <div class="grid-bar" aria-hidden="true"><span>Wischen</span><i><b id="portProg"></b></i><span id="portCount"></span></div>
@@ -130,7 +130,7 @@
       <div><small>E-Mail</small><a href="mailto:jonas_tellkamp@yahoo.de">jonas_tellkamp@yahoo.de</a></div>
       <div><small>Telefon</small><a href="tel:+491786841089">+49 178 / 684 10 89</a></div>
       <div><small>Instagram · ganzes Portfolio</small><a href="https://www.instagram.com/bookings_always_closed/" target="_blank" rel="noopener">@bookings_always_closed ↗</a></div>
-      <div><small>Einsatzgebiet</small>Leipzig &amp; Mitteldeutschland</div>
+      <div><small>Standort</small>Based in Leipzig · Operating worldwide</div>
     </div>
     </div>
     <figure class="me rv"><img src="media/jonas.jpg" alt="Jonas Tellkamp mit Kamera-Rig zwischen Flightcases im Backstage-Bereich" loading="lazy"><figcaption class="me-quote"><blockquote lang="en">Find what you love<br><span class="outline">and let it kill you.</span></blockquote><cite>— Charles Bukowski</cite></figcaption></figure>
@@ -149,7 +149,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=70"></script>
+<script src="content.js?v=71"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -169,7 +169,7 @@
   const forms = ["w","t","","","","w",""];
   const ev = [...(S.events || [])];
   while (ev.length < 7) ev.push({ph:true, form: forms[ev.length]});
-  document.getElementById("grid").innerHTML = ev.map((e,i) => `<figure class="rv ${esc(e.form||"")}${e.ph ? " stage" : " zoom"}" ${e.ph ? ph(i) : ""}>${e.ph ? "" : `<img src="${esc(e.src)}" srcset="${esc(e.src.replace(/\/([^/]+)$/, "/sm/$1"))} 900w, ${esc(e.src)} 1800w" sizes="${/^(b|bt|w)$/.test(e.form||"") ? "(max-width:560px) 60vw, (max-width:820px) 100vw, 67vw" : "(max-width:560px) 60vw, (max-width:820px) 50vw, 34vw"}" alt="${esc(e.alt||"")}" loading="lazy" decoding="async">`}</figure>`).join("");
+  document.getElementById("grid").innerHTML = ev.map((e,i) => `<figure class="rv ${esc(e.form||"")}${e.ph ? " stage" : " zoom"}" ${e.ph ? ph(i) : ""}>${e.ph ? "" : `<img src="${esc(e.src)}" srcset="${esc(e.src.replace(/\/([^/]+)$/, "/sm/$1"))} 900w, ${esc(e.src)} 1800w" sizes="${/^(b|bt|w)$/.test(e.form||"") ? "(max-width:560px) 60vw, (max-width:820px) 100vw, (max-width:1099px) 67vw, 40vw" : "(max-width:560px) 60vw, (max-width:820px) 50vw, (max-width:1099px) 34vw, 20vw"}" alt="${esc(e.alt||"")}" loading="lazy" decoding="async">`}</figure>`).join("");
 
   // Reels
   const rl = S.reels && S.reels.length ? S.reels : Array.from({length:4}, () => ({ph:true}));

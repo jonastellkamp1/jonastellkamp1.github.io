@@ -535,3 +535,11 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
  .nav ul li:nth-child(6){order:5}
  .nav ul li:nth-child(5){order:6}
 }
+/* Zitat auf dem Kontaktfoto */
+.me{position:relative}
+.me::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.85) 100%);pointer-events:none}
+.me-quote{position:absolute;left:0;right:0;bottom:clamp(22px,4vw,56px);z-index:1;padding:0 8%;text-align:center;color:#fff}
+.me-quote blockquote{margin:0;font:400 clamp(30px,3.2vw,58px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.me-quote blockquote .outline{color:transparent;-webkit-text-stroke:1.5px #fff;text-shadow:none}
+.me-quote cite{display:block;margin-top:14px;font:600 12px "Space Grotesk",sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+@media (max-width:820px){.me-quote blockquote{font-size:clamp(26px,7.4vw,44px)}.me-quote cite{font-size:11px;margin-top:10px}}

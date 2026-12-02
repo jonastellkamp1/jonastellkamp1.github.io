@@ -555,3 +555,4 @@ html.tour-lock,html.tour-lock body{overflow:hidden}
 @media (min-width:561px) and (max-width:1099px){.grid figure.smn{grid-column:span 4;grid-row:span 1;aspect-ratio:auto}}
 @media (min-width:821px) and (max-width:1099px){.grid figure.smn3{grid-column:span 4;grid-row:span 1;aspect-ratio:auto}}
 @media (min-width:561px) and (max-width:820px){.grid figure.smn{grid-column:span 6}}
+.about .kicker{color:var(--acc)}

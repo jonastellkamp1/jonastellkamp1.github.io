@@ -40,7 +40,7 @@ window.SITE = {
     { src: "media/events/91-saengerin-wind-sw.jpg", alt: "Spiritbox bei Rock am Ring 2025, Schwarz-Weiß: Sängerin mit wehendem Haar blickt nach oben, Mikro an der Kehle", form: "b" },
     { src: "media/events/90-flammen-steg.jpg", alt: "Parkway Drive in der Arena Leipzig 2025: Sänger in weißem Kapuzenanzug auf dem Bühnensteg vor Flammensäulen", form: "b" },
     { src: "media/events/44-fans-schreien.jpg", alt: "Rock am Ring 2026: zwei Fans schreien Arm in Arm in die Kamera" },
-    { src: "media/events/89-band-sw.jpg", alt: "Parkway Drive in der Arena Leipzig 2026, Schwarz-Weiß: Band steht nach dem Song still auf der Bühne", form: "w", pos: "50% 34%" },
+    { src: "media/events/89-band-sw.jpg", alt: "Parkway Drive in der Arena Leipzig 2025, Schwarz-Weiß: Band steht nach dem Song still auf der Bühne", form: "w", pos: "50% 34%" },
     { src: "media/events/14-konfetti-crowdsurferin.jpg", alt: "Impericon Festival 2025: Crowdsurferin im Konfettiregen", form: "b" },
     { src: "media/events/12-luftschlangen.jpg", alt: "A Day to Remember beim Impericon Festival 2025: Luftschlangen regnen auf das Publikum", form: "b" },
     { src: "media/events/49-saenger-ueber-crowd.jpg", alt: "Linkin Park bei Rock am Ring 2026, Schwarz-Weiß: Sänger lehnt sich im Gegenlicht über die Menge", form: "b" },

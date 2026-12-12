@@ -24,7 +24,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 | `media/portraits/` (+ `sm/`) | Porträts, genauso |
 | `media/reels/` | Reels (mp4) mit Standbild `.jpg` gleichen Namens |
 | `media/hero/` | 3 Startclips (360×640, 9 s, ohne Ton) |
-| `media/videos/` | Vorschaubilder der YouTube-Videos |
+| `media/videos/` (+ `sm/`) | Vorschaubilder der YouTube-Videos, 1280×720 und 320×180 in `sm/` (gleicher Name, für Leiste und Hintergrund) |
 | `og.jpg`, `jonas.jpg`, `hero.jpg`, `apple-touch-icon.png` (in `media/`) | Vorschaubild für Messenger, Kontaktfoto, Hintergrund, App-Icon |
 | `tools/arrange.py`, `tools/top.json` | Galerie automatisch mischen (Top-Liste fest vorne). **Nur auf ausdrücklichen Wunsch**, siehe unten |
 | `tools/gap-check.py` | Prüft die Galerie auf Lücken bei allen Breiten (gegen `python3 -m http.server 8790`) |
@@ -49,12 +49,12 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 - **Foto:** große Version nach `media/events/` (bzw. `media/portraits/`), dazu 900 px breit in `sm/` mit gleichem Namen. Dateiname `NN-kurzbeschreibung.jpg`. Eintrag in `content.js` mit gutem deutschem `alt`-Text (Band, Situation, Ort, wenn bekannt). Für `arrange.py` Farbe und Motiv in `M` ergänzen.
 - **Reel:** 720×1280, H.264, CRF 29, `-preset veryfast`, `-movflags +faststart`, Ton AAC 96 kbit/s. Standbild `.jpg` gleichen Namens. Eintrag in `reels`.
 - **Startclip:** 9 s aus dem Reel, 360×640, ohne Ton, nach `media/hero/`.
-- **YouTube-Video:** Eintrag in `videos` mit Video-ID, Vorschaubild nach `media/videos/`. YouTube lädt erst nach Klick (Datenschutz), so lassen.
+- **YouTube-Video:** Eintrag in `videos` mit Video-ID, Vorschaubild 1280×720 nach `media/videos/`, dazu 320×180 in `media/videos/sm/` (gleicher Name, sonst fehlt das Bild in der Leiste). YouTube lädt erst nach Klick (Datenschutz), so lassen.
 
 ## Arbeitsablauf bei jeder Änderung
 1. `git pull`.
 2. Ändern: Inhalte in `content.js`, Design in `style.css`, Aufbau in `index.html`.
-3. **Version hochzählen** (sonst zeigen Browser die alte Fassung): in `index.html`, `impressum.html` und `datenschutz.html` die Zahl hinter `style.css?v=` und `content.js?v=` um 1 erhöhen (Stand 12.12.2026: `v=80`).
+3. **Version hochzählen** (sonst zeigen Browser die alte Fassung): in `index.html`, `impressum.html` und `datenschutz.html` die Zahl hinter `style.css?v=` und `content.js?v=` um 1 erhöhen (Stand 12.12.2026: `v=82`).
    ```bash
    v=$(( $(grep -o 'style.css?v=[0-9]*' index.html | head -1 | grep -o '[0-9]*$') + 1 ))
    sed -i -E "s/(style\.css|content\.js)\?v=[0-9]+/\1?v=$v/g" index.html impressum.html datenschutz.html

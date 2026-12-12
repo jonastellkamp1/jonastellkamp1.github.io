@@ -54,7 +54,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 ## Arbeitsablauf bei jeder Änderung
 1. `git pull`.
 2. Ändern: Inhalte in `content.js`, Design in `style.css`, Aufbau in `index.html`.
-3. **Version hochzählen** (sonst zeigen Browser die alte Fassung): in `index.html`, `impressum.html` und `datenschutz.html` die Zahl hinter `style.css?v=` und `content.js?v=` um 1 erhöhen (Stand 12.12.2026: `v=83`).
+3. **Version hochzählen** (sonst zeigen Browser die alte Fassung): in `index.html`, `impressum.html` und `datenschutz.html` die Zahl hinter `style.css?v=` und `content.js?v=` um 1 erhöhen (Stand 12.12.2026: `v=84`).
    ```bash
    v=$(( $(grep -o 'style.css?v=[0-9]*' index.html | head -1 | grep -o '[0-9]*$') + 1 ))
    sed -i -E "s/(style\.css|content\.js)\?v=[0-9]+/\1?v=$v/g" index.html impressum.html datenschutz.html

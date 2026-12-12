@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jonastellkamp1.github.io/sitemap.xml
+Sitemap: https://www.jonastellkamp.de/sitemap.xml

@@ -2,11 +2,11 @@
 
 Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Claude-Session in diesem Repo.
 
-> Achtung: Das Repo ist öffentlich, und alles darin ist auch über https://jonastellkamp1.github.io abrufbar. Hier gehören keine Passwörter, Zugangsdaten, privaten Infos oder internen Absprachen hinein. Die stehen in den Anweisungen des Claude-Projekts und in Jonas' Obsidian-Vault.
+> Achtung: Das Repo ist öffentlich, und alles darin ist auch über https://www.jonastellkamp.de abrufbar. Hier gehören keine Passwörter, Zugangsdaten, privaten Infos oder internen Absprachen hinein. Die stehen in den Anweisungen des Claude-Projekts und in Jonas' Obsidian-Vault.
 
 ## Worum es geht
 - Portfolio von **Jonas Tellkamp**, Konzertfotograf und Videograf aus Leipzig: Foto, Video, Content.
-- Live unter **https://jonastellkamp1.github.io** (GitHub Pages, Repo `jonastellkamp1/jonastellkamp1.github.io`, Branch `main`).
+- Live unter **https://www.jonastellkamp.de** (GitHub Pages, Repo `jonastellkamp1/jonastellkamp1.github.io`, Branch `main`). Domain seit 12.12.2026 bei goneo (Inklusiv-Domain), DNS: A @ → 185.199.108–111.153, CNAME www → jonastellkamp1.github.io. Die Datei `CNAME` nicht löschen. https://jonastellkamp1.github.io leitet automatisch weiter.
 - Zielgruppe: Bands, Festivals, Veranstalter, Agenturen und Arbeitgeber, bei denen Jonas sich bewirbt.
 - Eine einzige statische Seite: kein Baukasten, kein Build-Schritt, keine Cookies, kein Tracking. Schriften lokal in `fonts/` (Anton, Space Grotesk, Inter).
 
@@ -68,7 +68,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
    ```bash
    git -c push.negotiate=true push -q origin main
    ```
-7. Nach 1–2 Minuten live prüfen: `curl -s "https://jonastellkamp1.github.io/?nc=$RANDOM" | grep …`.
+7. Nach 1–2 Minuten live prüfen: `curl -s "https://www.jonastellkamp.de/?nc=$RANDOM" | grep …`.
 8. Statuszeile in Jonas' Obsidian-Vault anhängen: `Projekte/Portfolio-Website.md` (Format `- TT.MM.JJJJ: …`). Bei Änderungen am Aufbau auch `Projekte/Portfolio-Website/Website-Handbuch.md` nachziehen.
 
 ## Feste Regeln (von Jonas)
@@ -76,7 +76,7 @@ Lies diese Datei zuerst, bevor du an der Seite arbeitest. Sie gilt für jede Cla
 - Schlank halten: kein Slogan „Einfach, einfach. Punkt.“ auf der Seite (gehört nur in Angebote), kein Laufband, keine zusätzlichen Stationen bei „Über mich“.
 - Instagram nur als „Instagram“ bzw. „Hier geht's zu Instagram“ verlinken, den Handle nicht ausschreiben.
 - Keine Pfeil-Zeichen wie ↗, das iPhone zeigt sie als Emoji.
-- Links immer vollständig mit `https://`, die eigene Adresse immer als https://jonastellkamp1.github.io (ohne `www`, das hat kein Zertifikat).
+- Links immer vollständig mit `https://`, die eigene Adresse immer als https://www.jonastellkamp.de.
 - Kein versteckter Text für Suchmaschinen. SEO nur über Titel, Texte, Alt-Texte und strukturierte Daten (JSON-LD in `index.html`).
 - Keine Cookies, kein Tracking, keine externen Schriften oder Skripte ohne Rücksprache.
 - Nur ändern, was gefragt ist. Auffälliges ansprechen statt still mitkorrigieren. Annahmen offen nennen.

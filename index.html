@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://jonastellkamp1.github.io/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://jonastellkamp1.github.io/#website","name":"Jonas Tellkamp","alternateName":"Jonas Tellkamp – Foto · Video · Content","url":"https://jonastellkamp1.github.io/","inLanguage":"de-DE","publisher":{"@id":"https://jonastellkamp1.github.io/#jonas"}},
 {"@type":"Person","@id":"https://jonastellkamp1.github.io/#jonas","name":"Jonas Tellkamp","jobTitle":"Konzertfotograf und Videograf","url":"https://jonastellkamp1.github.io/","image":"https://jonastellkamp1.github.io/media/jonas.jpg","email":"mailto:jonas_tellkamp@yahoo.de","telephone":"+491786841089","workLocation":{"@type":"Place","name":"Leipzig"},"sameAs":["https://www.instagram.com/bookings_always_closed/"],"knowsAbout":["Konzertfotografie","Festivalfotografie","Eventfotografie","Videografie","Social-Media-Content","Reels","Aftermovies","Bandfotos","Porträtfotografie","Live-Produktion"]},
 {"@type":"ProfessionalService","@id":"https://jonastellkamp1.github.io/#service","name":"Jonas Tellkamp – Foto · Video · Content","url":"https://jonastellkamp1.github.io/","image":"https://jonastellkamp1.github.io/media/og.jpg","founder":{"@id":"https://jonastellkamp1.github.io/#jonas"},"email":"jonas_tellkamp@yahoo.de","telephone":"+491786841089","address":{"@type":"PostalAddress","addressLocality":"Leipzig","addressRegion":"Sachsen","addressCountry":"DE"},"areaServed":["Leipzig","Sachsen","Mitteldeutschland","Deutschland"],"description":"Konzert-, Festival- und Eventfotografie, Reels und Social-Media-Content, Aftermovies und Bandporträts für Bands, Veranstalter, Venues und Festivals.","sameAs":["https://www.instagram.com/bookings_always_closed/"]}
 ]}
@@ -22,10 +23,13 @@
 <meta property="og:url" content="https://jonastellkamp1.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Jonas Tellkamp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <meta name="theme-color" content="#08080a">
-<link rel="stylesheet" href="style.css?v=81">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=82">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ee7d43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3EJT%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -156,7 +160,7 @@
   <button class="n" aria-label="Nächstes Bild">›</button>
 </div>
 
-<script src="content.js?v=81"></script>
+<script src="content.js?v=82"></script>
 <script>
 {
   const S = window.SITE || {};
@@ -194,7 +198,8 @@
           thumbs = document.getElementById("showThumbs"), count = document.getElementById("showCount"), stage = document.getElementById("showStage");
     let cur = -1;
     const pad = n => String(n).padStart(2, "0");
-    thumbs.innerHTML = vids.map((v, i) => `<button type="button" aria-label="${esc(v.title)}" data-i="${i}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ""}</button>`).join("");
+    const sm = t => t.replace(/\/([^/]+)$/, "/sm/$1"); // kleine Vorschau (320 px) in media/videos/sm/
+    thumbs.innerHTML = vids.map((v, i) => `<button type="button" aria-label="${esc(v.title)}" data-i="${i}">${v.thumb ? `<img src="${esc(sm(v.thumb))}" alt="" loading="lazy" width="320" height="180">` : ""}</button>`).join("");
     const fit = () => { ttl.style.fontSize = ""; const max = stage.clientWidth * 1.08; let fs = parseFloat(getComputedStyle(ttl).fontSize); while (ttl.scrollWidth > max && fs > 28) { fs -= 4; ttl.style.fontSize = fs + "px"; } };
     const flip = !reduce && "animate" in Element.prototype;
     const go = (i, dir) => {
@@ -214,7 +219,7 @@
         f.title = v.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
         frame.innerHTML = ""; frame.appendChild(f); show.classList.add("playing");
       });
-      bg.style.backgroundImage = v.thumb ? `url("${v.thumb}")` : "";
+      bg.style.backgroundImage = v.thumb ? `url("${sm(v.thumb)}")` : "";
       const word = v.short || v.title;
       ttl.setAttribute("aria-label", word);
       ttl.innerHTML = [...word].map(ch => ch === " " ? "<span class=\"sp\"> </span>" : `<span aria-hidden="true">${esc(ch)}</span>`).join("");
